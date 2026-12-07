@@ -1,0 +1,288 @@
+================================================================================
+GCP Terraform Teardown & Post-Destroy Verification Log
+Project: project-05778878-b8ca-4804-b1f | Region: us-central1
+Started: 2026-12-07T18:26:24Z
+================================================================================
+
+=== 1. TERRAFORM DESTROY (COMPLETING CLOUD SQL & REMAINING STATE) ===
+random_id.sql_suffix: Refreshing state... [id=mrBJ]
+random_password.db_password: Refreshing state... [id=none]
+google_project_service.enabled_apis["cloudtrace.googleapis.com"]: Refreshing state... [id=project-05778878-b8ca-4804-b1f/cloudtrace.googleapis.com]
+google_project_service.enabled_apis["aiplatform.googleapis.com"]: Refreshing state... [id=project-05778878-b8ca-4804-b1f/aiplatform.googleapis.com]
+google_project_service.enabled_apis["iam.googleapis.com"]: Refreshing state... [id=project-05778878-b8ca-4804-b1f/iam.googleapis.com]
+google_project_service.enabled_apis["sqladmin.googleapis.com"]: Refreshing state... [id=project-05778878-b8ca-4804-b1f/sqladmin.googleapis.com]
+google_project_service.enabled_apis["secretmanager.googleapis.com"]: Refreshing state... [id=project-05778878-b8ca-4804-b1f/secretmanager.googleapis.com]
+google_project_service.enabled_apis["artifactregistry.googleapis.com"]: Refreshing state... [id=project-05778878-b8ca-4804-b1f/artifactregistry.googleapis.com]
+google_project_service.enabled_apis["run.googleapis.com"]: Refreshing state... [id=project-05778878-b8ca-4804-b1f/run.googleapis.com]
+google_project_service.enabled_apis["logging.googleapis.com"]: Refreshing state... [id=project-05778878-b8ca-4804-b1f/logging.googleapis.com]
+google_sql_database_instance.pgvector: Refreshing state... [id=scada-pgvector-9ab049]
+google_sql_user.scada_app: Refreshing state... [id=scada_app//scada-pgvector-9ab049]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # google_project_service.enabled_apis["aiplatform.googleapis.com"] will be destroyed
+  - resource "google_project_service" "enabled_apis" {
+      - disable_on_destroy = false -> null
+      - id                 = "project-05778878-b8ca-4804-b1f/aiplatform.googleapis.com" -> null
+      - project            = "project-05778878-b8ca-4804-b1f" -> null
+      - service            = "aiplatform.googleapis.com" -> null
+    }
+
+  # google_project_service.enabled_apis["artifactregistry.googleapis.com"] will be destroyed
+  - resource "google_project_service" "enabled_apis" {
+      - disable_on_destroy = false -> null
+      - id                 = "project-05778878-b8ca-4804-b1f/artifactregistry.googleapis.com" -> null
+      - project            = "project-05778878-b8ca-4804-b1f" -> null
+      - service            = "artifactregistry.googleapis.com" -> null
+    }
+
+  # google_project_service.enabled_apis["cloudtrace.googleapis.com"] will be destroyed
+  - resource "google_project_service" "enabled_apis" {
+      - disable_on_destroy = false -> null
+      - id                 = "project-05778878-b8ca-4804-b1f/cloudtrace.googleapis.com" -> null
+      - project            = "project-05778878-b8ca-4804-b1f" -> null
+      - service            = "cloudtrace.googleapis.com" -> null
+    }
+
+  # google_project_service.enabled_apis["iam.googleapis.com"] will be destroyed
+  - resource "google_project_service" "enabled_apis" {
+      - disable_on_destroy = false -> null
+      - id                 = "project-05778878-b8ca-4804-b1f/iam.googleapis.com" -> null
+      - project            = "project-05778878-b8ca-4804-b1f" -> null
+      - service            = "iam.googleapis.com" -> null
+    }
+
+  # google_project_service.enabled_apis["logging.googleapis.com"] will be destroyed
+  - resource "google_project_service" "enabled_apis" {
+      - disable_on_destroy = false -> null
+      - id                 = "project-05778878-b8ca-4804-b1f/logging.googleapis.com" -> null
+      - project            = "project-05778878-b8ca-4804-b1f" -> null
+      - service            = "logging.googleapis.com" -> null
+    }
+
+  # google_project_service.enabled_apis["run.googleapis.com"] will be destroyed
+  - resource "google_project_service" "enabled_apis" {
+      - disable_on_destroy = false -> null
+      - id                 = "project-05778878-b8ca-4804-b1f/run.googleapis.com" -> null
+      - project            = "project-05778878-b8ca-4804-b1f" -> null
+      - service            = "run.googleapis.com" -> null
+    }
+
+  # google_project_service.enabled_apis["secretmanager.googleapis.com"] will be destroyed
+  - resource "google_project_service" "enabled_apis" {
+      - disable_on_destroy = false -> null
+      - id                 = "project-05778878-b8ca-4804-b1f/secretmanager.googleapis.com" -> null
+      - project            = "project-05778878-b8ca-4804-b1f" -> null
+      - service            = "secretmanager.googleapis.com" -> null
+    }
+
+  # google_project_service.enabled_apis["sqladmin.googleapis.com"] will be destroyed
+  - resource "google_project_service" "enabled_apis" {
+      - disable_on_destroy = false -> null
+      - id                 = "project-05778878-b8ca-4804-b1f/sqladmin.googleapis.com" -> null
+      - project            = "project-05778878-b8ca-4804-b1f" -> null
+      - service            = "sqladmin.googleapis.com" -> null
+    }
+
+  # google_sql_database_instance.pgvector will be destroyed
+  - resource "google_sql_database_instance" "pgvector" {
+      - available_maintenance_versions = [] -> null
+      - connection_name                = "project-05778878-b8ca-4804-b1f:us-central1:scada-pgvector-9ab049" -> null
+      - database_version               = "POSTGRES_16" -> null
+      - deletion_protection            = false -> null
+      - dns_names                      = [] -> null
+      - first_ip_address               = "34.44.11.227" -> null
+      - id                             = "scada-pgvector-9ab049" -> null
+      - instance_type                  = "CLOUD_SQL_INSTANCE" -> null
+      - ip_address                     = [
+          - {
+              - ip_address     = "34.44.11.227"
+              - type           = "PRIMARY"
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - ip_address     = "34.27.42.106"
+              - type           = "OUTGOING"
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - maintenance_version            = "POSTGRES_16_15.R20261013.06_02" -> null
+      - name                           = "scada-pgvector-9ab049" -> null
+      - node_count                     = 0 -> null
+      - project                        = "project-05778878-b8ca-4804-b1f" -> null
+      - public_ip_address              = "34.44.11.227" -> null
+      - region                         = "us-central1" -> null
+      - replica_names                  = [] -> null
+      - self_link                      = "https://sqladmin.googleapis.com/sql/v1beta4/projects/project-05778878-b8ca-4804-b1f/instances/scada-pgvector-9ab049" -> null
+      - server_ca_cert                 = (sensitive value) -> null
+      - service_account_email_address  = "p748996655048-tsl5ke@gcp-sa-cloud-sql.iam.gserviceaccount.com" -> null
+        # (4 unchanged attributes hidden)
+
+      - replication_cluster {
+          - dr_replica               = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - settings {
+          - activation_policy            = "ALWAYS" -> null
+          - availability_type            = "ZONAL" -> null
+          - connector_enforcement        = "NOT_REQUIRED" -> null
+          - deletion_protection_enabled  = false -> null
+          - disk_autoresize              = false -> null
+          - disk_autoresize_limit        = 0 -> null
+          - disk_size                    = 10 -> null
+          - disk_type                    = "PD_HDD" -> null
+          - edition                      = "ENTERPRISE" -> null
+          - effective_availability_type  = "ZONAL" -> null
+          - enable_dataplex_integration  = false -> null
+          - enable_google_ml_integration = false -> null
+          - pricing_plan                 = "PER_USE" -> null
+          - retain_backups_on_delete     = false -> null
+          - tier                         = "db-f1-micro" -> null
+          - user_labels                  = {
+              - "environment" = "portfolio"
+              - "project"     = "gcp-multiagent-rag-mcp"
+            } -> null
+          - version                      = 2 -> null
+            # (2 unchanged attributes hidden)
+
+          - backup_configuration {
+              - binary_log_enabled             = false -> null
+              - enabled                        = false -> null
+              - point_in_time_recovery_enabled = false -> null
+              - start_time                     = "18:00" -> null
+              - transaction_log_retention_days = 7 -> null
+                # (1 unchanged attribute hidden)
+
+              - backup_retention_settings {
+                  - retained_backups = 7 -> null
+                  - retention_unit   = "COUNT" -> null
+                }
+            }
+
+          - data_cache_config {
+              - data_cache_enabled = false -> null
+            }
+
+          - ip_configuration {
+              - custom_subject_alternative_names              = [] -> null
+              - enable_private_path_for_google_cloud_services = false -> null
+              - ipv4_enabled                                  = true -> null
+              - server_ca_mode                                = "GOOGLE_MANAGED_INTERNAL_CA" -> null
+              - ssl_mode                                      = "ALLOW_UNENCRYPTED_AND_ENCRYPTED" -> null
+                # (3 unchanged attributes hidden)
+            }
+
+          - location_preference {
+              - zone                   = "us-central1-a" -> null
+                # (2 unchanged attributes hidden)
+            }
+        }
+    }
+
+  # google_sql_user.scada_app will be destroyed
+  - resource "google_sql_user" "scada_app" {
+      - id                      = "scada_app//scada-pgvector-9ab049" -> null
+      - instance                = "scada-pgvector-9ab049" -> null
+      - name                    = "scada_app" -> null
+      - password                = (sensitive value) -> null
+      - password_wo             = (write-only attribute) -> null
+      - project                 = "project-05778878-b8ca-4804-b1f" -> null
+      - sql_server_user_details = [] -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # random_id.sql_suffix will be destroyed
+  - resource "random_id" "sql_suffix" {
+      - b64_std     = "mrBJ" -> null
+      - b64_url     = "mrBJ" -> null
+      - byte_length = 3 -> null
+      - dec         = "10137673" -> null
+      - hex         = "9ab049" -> null
+      - id          = "mrBJ" -> null
+    }
+
+  # random_password.db_password will be destroyed
+  - resource "random_password" "db_password" {
+      - bcrypt_hash      = (sensitive value) -> null
+      - id               = "none" -> null
+      - length           = 24 -> null
+      - lower            = true -> null
+      - min_lower        = 0 -> null
+      - min_numeric      = 0 -> null
+      - min_special      = 0 -> null
+      - min_upper        = 0 -> null
+      - number           = true -> null
+      - numeric          = true -> null
+      - override_special = "!#$%&*()-_=+[]{}<>:?" -> null
+      - result           = (sensitive value) -> null
+      - special          = true -> null
+      - upper            = true -> null
+    }
+
+Plan: 0 to add, 0 to change, 12 to destroy.
+
+Changes to Outputs:
+  - artifact_registry_repository = "us-central1-docker.pkg.dev/project-05778878-b8ca-4804-b1f/scada-rag-mcp" -> null
+  - cloud_sql_connection_name    = "project-05778878-b8ca-4804-b1f:us-central1:scada-pgvector-9ab049" -> null
+  - mcp_server_service_account   = "scada-mcp-server-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com" -> null
+  - rag_api_service_account      = "scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com" -> null
+google_sql_user.scada_app: Destroying... [id=scada_app//scada-pgvector-9ab049]
+google_sql_user.scada_app: Destruction complete after 0s
+random_password.db_password: Destroying... [id=none]
+random_password.db_password: Destruction complete after 0s
+google_sql_database_instance.pgvector: Destroying... [id=scada-pgvector-9ab049]
+google_sql_database_instance.pgvector: Still destroying... [id=scada-pgvector-9ab049, 00m10s elapsed]
+google_sql_database_instance.pgvector: Still destroying... [id=scada-pgvector-9ab049, 00m20s elapsed]
+google_sql_database_instance.pgvector: Still destroying... [id=scada-pgvector-9ab049, 00m30s elapsed]
+google_sql_database_instance.pgvector: Still destroying... [id=scada-pgvector-9ab049, 00m40s elapsed]
+google_sql_database_instance.pgvector: Still destroying... [id=scada-pgvector-9ab049, 00m50s elapsed]
+google_sql_database_instance.pgvector: Still destroying... [id=scada-pgvector-9ab049, 01m00s elapsed]
+google_sql_database_instance.pgvector: Still destroying... [id=scada-pgvector-9ab049, 01m10s elapsed]
+google_sql_database_instance.pgvector: Still destroying... [id=scada-pgvector-9ab049, 01m20s elapsed]
+google_sql_database_instance.pgvector: Still destroying... [id=scada-pgvector-9ab049, 01m30s elapsed]
+google_sql_database_instance.pgvector: Still destroying... [id=scada-pgvector-9ab049, 01m40s elapsed]
+google_sql_database_instance.pgvector: Still destroying... [id=scada-pgvector-9ab049, 01m50s elapsed]
+google_sql_database_instance.pgvector: Still destroying... [id=scada-pgvector-9ab049, 02m00s elapsed]
+google_sql_database_instance.pgvector: Still destroying... [id=scada-pgvector-9ab049, 02m10s elapsed]
+google_sql_database_instance.pgvector: Destruction complete after 2m12s
+google_project_service.enabled_apis["iam.googleapis.com"]: Destroying... [id=project-05778878-b8ca-4804-b1f/iam.googleapis.com]
+google_project_service.enabled_apis["aiplatform.googleapis.com"]: Destroying... [id=project-05778878-b8ca-4804-b1f/aiplatform.googleapis.com]
+google_project_service.enabled_apis["run.googleapis.com"]: Destroying... [id=project-05778878-b8ca-4804-b1f/run.googleapis.com]
+google_project_service.enabled_apis["sqladmin.googleapis.com"]: Destroying... [id=project-05778878-b8ca-4804-b1f/sqladmin.googleapis.com]
+random_id.sql_suffix: Destroying... [id=mrBJ]
+google_project_service.enabled_apis["artifactregistry.googleapis.com"]: Destroying... [id=project-05778878-b8ca-4804-b1f/artifactregistry.googleapis.com]
+google_project_service.enabled_apis["logging.googleapis.com"]: Destroying... [id=project-05778878-b8ca-4804-b1f/logging.googleapis.com]
+google_project_service.enabled_apis["cloudtrace.googleapis.com"]: Destroying... [id=project-05778878-b8ca-4804-b1f/cloudtrace.googleapis.com]
+google_project_service.enabled_apis["aiplatform.googleapis.com"]: Destruction complete after 0s
+google_project_service.enabled_apis["secretmanager.googleapis.com"]: Destroying... [id=project-05778878-b8ca-4804-b1f/secretmanager.googleapis.com]
+google_project_service.enabled_apis["iam.googleapis.com"]: Destruction complete after 0s
+random_id.sql_suffix: Destruction complete after 0s
+google_project_service.enabled_apis["logging.googleapis.com"]: Destruction complete after 0s
+google_project_service.enabled_apis["artifactregistry.googleapis.com"]: Destruction complete after 0s
+google_project_service.enabled_apis["sqladmin.googleapis.com"]: Destruction complete after 0s
+google_project_service.enabled_apis["secretmanager.googleapis.com"]: Destruction complete after 0s
+google_project_service.enabled_apis["cloudtrace.googleapis.com"]: Destruction complete after 0s
+google_project_service.enabled_apis["run.googleapis.com"]: Destruction complete after 0s
+
+Destroy complete! Resources: 12 destroyed.
+TERRAFORM_DESTROY_EXIT=0
+
+=== 2. POST-TEARDOWN VERIFICATION (EXPECT 0 INSTANCES/SERVICES/REPOS/SECRETS) ===
+--- Cloud SQL instances ---
+Listed 0 items.
+--- Cloud Run services ---
+Listed 0 items.
+--- Artifact Registry repositories ---
+Listing items under project project-05778878-b8ca-4804-b1f, location us-central1.
+
+Listed 0 items.
+--- Secret Manager secrets ---
+Listed 0 items.
+--- Terraform state list ---
+
+Completed: 2026-12-07T18:28:48Z

@@ -41,14 +41,16 @@ resource "google_sql_database_instance" "pgvector" {
 }
 
 resource "google_sql_database" "scada_rag" {
-  project  = var.project_id
-  name     = "scada_rag"
-  instance = google_sql_database_instance.pgvector.name
+  project         = var.project_id
+  name            = "scada_rag"
+  instance        = google_sql_database_instance.pgvector.name
+  deletion_policy = "ABANDON"
 }
 
 resource "google_sql_user" "scada_app" {
-  project  = var.project_id
-  name     = "scada_app"
-  instance = google_sql_database_instance.pgvector.name
-  password = random_password.db_password.result
+  project         = var.project_id
+  name            = "scada_app"
+  instance        = google_sql_database_instance.pgvector.name
+  password        = random_password.db_password.result
+  deletion_policy = "ABANDON"
 }
