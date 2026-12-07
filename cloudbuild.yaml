@@ -1,0 +1,27 @@
+options:
+  defaultLogsBucketBehavior: REGIONAL_USER_OWNED_BUCKET
+
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    id: "build-mcp-server"
+    args:
+      - "build"
+      - "-f"
+      - "mcp_server/Dockerfile"
+      - "-t"
+      - "us-central1-docker.pkg.dev/$PROJECT_ID/scada-rag-mcp/scada-mcp-server:latest"
+      - "."
+
+  - name: "gcr.io/cloud-builders/docker"
+    id: "build-rag-api"
+    args:
+      - "build"
+      - "-f"
+      - "rag_api/Dockerfile"
+      - "-t"
+      - "us-central1-docker.pkg.dev/$PROJECT_ID/scada-rag-mcp/scada-rag-api:latest"
+      - "."
+
+images:
+  - "us-central1-docker.pkg.dev/$PROJECT_ID/scada-rag-mcp/scada-mcp-server:latest"
+  - "us-central1-docker.pkg.dev/$PROJECT_ID/scada-rag-mcp/scada-rag-api:latest"

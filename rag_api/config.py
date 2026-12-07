@@ -15,7 +15,7 @@ class Settings(BaseSettings):
 
     # LLM & Embedding configuration ("vertex" or "offline")
     llm_backend: str = "offline"
-    vertex_model: str = "gemini-2.0-flash"
+    vertex_model: str = "gemini-2.5-flash"
     vertex_embedding_model: str = "text-embedding-004"
     embedding_dim: int = 768
 

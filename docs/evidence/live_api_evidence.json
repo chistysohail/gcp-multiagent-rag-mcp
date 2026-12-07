@@ -1,0 +1,299 @@
+{
+  "captured_at_utc": "2026-12-07T17:56:35.384479+00:00",
+  "gcp_project_id": "project-05778878-b8ca-4804-b1f",
+  "rag_api_url": "https://scada-rag-api-p74yaluh2a-uc.a.run.app",
+  "private_mcp_server_url": "https://scada-mcp-server-p74yaluh2a-uc.a.run.app",
+  "health_check": {
+    "endpoint": "GET /health",
+    "http_status": 200,
+    "response": {
+      "status": "ok",
+      "service": "scada-rag-api",
+      "vector_store_backend": "pgvector",
+      "indexed_chunks": 32,
+      "llm_backend": "vertex",
+      "vertex_model": "gemini-2.5-flash",
+      "mcp_server_url": "https://scada-mcp-server-p74yaluh2a-uc.a.run.app",
+      "mcp_auth_mode": "oidc"
+    }
+  },
+  "private_mcp_iam_verification": {
+    "endpoint": "GET https://scada-mcp-server-p74yaluh2a-uc.a.run.app/health (unauthenticated)",
+    "http_status": 403,
+    "note": "Confirmed unauthenticated calls to private MCP server are blocked with HTTP 403 Forbidden."
+  },
+  "test_requests": [
+    {
+      "name": "test_1_rag_only_fft_windowing",
+      "endpoint": "POST /api/v1/query",
+      "request_payload": {
+        "question": "When should I use a Hann window versus a Flat-Top window for SCADA rotating machinery FFT analysis, and how is frequency resolution determined?"
+      },
+      "http_status": 200,
+      "response": {
+        "answer": "## Engineering Assessment\n\n### Referenced SCADA & DSP Documentation\n- **[03_fft_spectral_analysis_vibration.md] (2. Spectral Leakage & Window Functions)**: ## 2. Spectral Leakage & Window Functions When a signal frequency does not complete an exact integer number of cycles inside the capture window $T_{\\text{acq}}$, discontinuities at window boundaries cause **spectral leakage** (energy smeari...\n- **[03_fft_spectral_analysis_vibration.md] (1. Discrete Fourier Transform & Frequency Resolution)**: ## 1. Discrete Fourier Transform & Frequency Resolution The Fast Fourier Transform (FFT) converts a block of $N$ time-domain samples collected at sampling rate $f_s$ into frequency-domain bins spaced by the frequency resolution $\\Delta f$:...\n- **[03_fft_spectral_analysis_vibration.md] (Overview)**: # Fast Fourier Transform (FFT) Spectral Analysis for Rotating Machinery...",
+        "model_used": "offline-deterministic",
+        "route": [
+          "router_agent",
+          "rag_retriever_agent",
+          "synthesizer_agent"
+        ],
+        "citations": [
+          {
+            "chunk_id": "03_fft_spectral_analysis_vibration::chunk-02",
+            "source_file": "03_fft_spectral_analysis_vibration.md",
+            "doc_title": "Fast Fourier Transform (FFT) Spectral Analysis for Rotating Machinery",
+            "section_title": "2. Spectral Leakage & Window Functions",
+            "score": 0.7776,
+            "excerpt": "## 2. Spectral Leakage & Window Functions\nWhen a signal frequency does not complete an exact integer number of cycles inside the capture window $T_{\\text{acq}}$, discontinuities at window boundaries cause **spectral leakage** (energy smearing into adjacent bins). Applying a window function mitigates leakage:\n- **Hann Window**: Best general-purpose choice for SCADA vibration spectra; good frequency resolution with -31.5 dB first sidelobe suppression.\n- **Flat-Top Window**: Best for precise amplitude calibration (< 0.1 dB amplitude error) when measuring exact RMS vibration severity, at the expense of wider main lobe.\n- **Rectangular (Uniform) Window**: Use only for impact hammer transients that decay to zero within the window."
+          },
+          {
+            "chunk_id": "03_fft_spectral_analysis_vibration::chunk-01",
+            "source_file": "03_fft_spectral_analysis_vibration.md",
+            "doc_title": "Fast Fourier Transform (FFT) Spectral Analysis for Rotating Machinery",
+            "section_title": "1. Discrete Fourier Transform & Frequency Resolution",
+            "score": 0.7178,
+            "excerpt": "## 1. Discrete Fourier Transform & Frequency Resolution\nThe Fast Fourier Transform (FFT) converts a block of $N$ time-domain samples collected at sampling rate $f_s$ into frequency-domain bins spaced by the frequency resolution $\\Delta f$:\n\n$$\\Delta f = \\frac{f_s}{N} = \\frac{1}{T_{\\text{acq}}}$$\n\nwhere $T_{\\text{acq}} = N / f_s$ is the total acquisition window duration in seconds.\n- **Key Insight**: Increasing $f_s$ raises the Nyquist limit $f_N = f_s / 2$, while increasing $T_{\\text{acq}}$ (more samples $N$ at fixed $f_s$) sharpens frequency resolution $\\Delta f$.\n- To resolve 1 Hz motor slip sidebands around 60 Hz, $T_{\\text{acq}}$ must be at least 1.0 second (ideally 2\u20134 seconds for $\\Delta f \\le 0.5\\text{ Hz}$)."
+          },
+          {
+            "chunk_id": "03_fft_spectral_analysis_vibration::chunk-00",
+            "source_file": "03_fft_spectral_analysis_vibration.md",
+            "doc_title": "Fast Fourier Transform (FFT) Spectral Analysis for Rotating Machinery",
+            "section_title": "Overview",
+            "score": 0.6681,
+            "excerpt": "# Fast Fourier Transform (FFT) Spectral Analysis for Rotating Machinery"
+          },
+          {
+            "chunk_id": "02_nyquist_shannon_sampling_theorem::chunk-02",
+            "source_file": "02_nyquist_shannon_sampling_theorem.md",
+            "doc_title": "Nyquist-Shannon Sampling Theorem & Industrial Aliasing Prevention",
+            "section_title": "2. Aliasing Mechanics and Folded Frequency Formula",
+            "score": 0.6519,
+            "excerpt": "## 2. Aliasing Mechanics and Folded Frequency Formula\nWhen an input signal contains energy at $f_{\\text{sig}} > f_N$, discrete sampling cannot distinguish $f_{\\text{sig}}$ from lower-frequency sinusoids. The high-frequency energy **folds back** into the baseband $[0, f_N]$ at an apparent aliased frequency:\n\n$$f_{\\text{alias}} = \\left| f_{\\text{sig}} - k \\cdot f_s \\right|, \\quad \\text{where } k = \\text{round}\\left(\\frac{f_{\\text{sig}}}{f_s}\\right)$$\n\n### Industrial Example\nSuppose a centrifugal pump RTU (`RTU-PUMP-01`) samples an accelerometer at $f_s = 100\\text{ Hz}$ ($f_N = 50\\text{ Hz}$), while an impeller blade-pass vibration occurs at $f_{\\text{sig}} = 72\\text{ Hz}$:\n- $k = \\text{round}(72 / 100) = 1$\n- $f_{\\text{alias}} = |72 - 1 \\times 100| = 28\\text{ Hz}$\n- The SCADA FFT display falsely shows a strong 28 Hz peak, which an operator might misdiagnose as a 1680 RPM shaft unbalance rather than a 72 Hz blade-pass frequency!"
+          }
+        ],
+        "mcp_tool_calls": [],
+        "telemetry": null,
+        "dsp_analysis": null,
+        "mcp_errors": [],
+        "trace_id": "5af609bd33cb8ed554f7ede912fcc0cb",
+        "latency_ms": 493.41
+      }
+    },
+    {
+      "name": "test_2_multiagent_rtu_telemetry_and_analyze_signal_mcp_chain",
+      "endpoint": "POST /api/v1/query",
+      "request_payload": {
+        "question": "Troubleshoot the active vibration alarm on RTU-PUMP-01 and verify whether the sampling rate is causing Nyquist aliasing."
+      },
+      "http_status": 200,
+      "response": {
+        "answer": "## Engineering Assessment\n- **Asset Telemetry (RTU-PUMP-01)**: Centrifugal Booster Pump (4-vane impeller, 1080 RPM) at Windsor Water Station - Booster Bay A. Status: `ALARM_ACTIVE`, Sampling Rate: `100.0 Hz`, Dominant Frequency: `72.0 Hz`, SNR: `24.2 dB`, Active Alarms: `ALM-VIB-HI, ALM-DSP-ALIAS`.\n- **DSP Nyquist Analysis (`CRITICAL_ALIASING`)**: ALIASING DETECTED: Signal frequency (72.0 Hz) exceeds the Nyquist limit (50.0 Hz for fs=100.0 Hz). The signal folds into the baseband and appears as a false 28.0 Hz peak.\n- **Key Metrics**: Nyquist Limit = `50.0 Hz`, Aliased = `True`, Apparent Frequency = `28.0 Hz`, Recommended Min Sampling Rate = `180.0 Hz`.\n\n### Recommended Actions\n- Increase RTU sampling rate from 100.0 Hz to at least 180.0 Hz (2.5x practical anti-aliasing guard band) or 720.0 Hz for accurate time-domain transient capture.\n- Install or retune an analog anti-aliasing low-pass filter (e.g., 4th-order Butterworth) BEFORE the ADC with cutoff <= 40.0 Hz if fs cannot be raised.\n- Do not rely on post-ADC digital filtering inside the PLC; once aliased to 28.0 Hz, the artifact is mathematically inseparable.\n\n### Referenced SCADA & DSP Documentation\n- **[02_nyquist_shannon_sampling_theorem.md] (2. Aliasing Mechanics and Folded Frequency Formula)**: ## 2. Aliasing Mechanics and Folded Frequency Formula When an input signal contains energy at $f_{\\text{sig}} > f_N$, discrete sampling cannot distinguish $f_{\\text{sig}}$ from lower-frequency sinusoids. The high-frequency energy **folds ba...\n- **[01_scada_plc_rtu_alarm_troubleshooting.md] (2. Common PLC / RTU Fault Modes and Triage Steps)**: ## 2. Common PLC / RTU Fault Modes and Triage Steps ### 2.1 Watchdog Timer Fault (`ALM-PLC-WDT`) - **Cause**: PLC scan cycle exceeded configured watchdog limit (typically 100\u2013250 ms) due to infinite loop in ladder/ST logic, blocking I/O cal...\n- **[02_nyquist_shannon_sampling_theorem.md] (4. PLC Scan-Time Pitfall)**: ## 4. PLC Scan-Time Pitfall Reading an analog input inside a 10 ms PLC cyclic task caps the effective sampling rate at $f_s = 100\\text{ Hz}$ ($f_N = 50\\text{ Hz}$), regardless of how fast the ADC hardware converts internally. High-speed vib...",
+        "model_used": "offline-deterministic",
+        "route": [
+          "router_agent",
+          "rag_retriever_agent",
+          "mcp_tool_agent",
+          "synthesizer_agent"
+        ],
+        "citations": [
+          {
+            "chunk_id": "02_nyquist_shannon_sampling_theorem::chunk-02",
+            "source_file": "02_nyquist_shannon_sampling_theorem.md",
+            "doc_title": "Nyquist-Shannon Sampling Theorem & Industrial Aliasing Prevention",
+            "section_title": "2. Aliasing Mechanics and Folded Frequency Formula",
+            "score": 0.7298,
+            "excerpt": "## 2. Aliasing Mechanics and Folded Frequency Formula\nWhen an input signal contains energy at $f_{\\text{sig}} > f_N$, discrete sampling cannot distinguish $f_{\\text{sig}}$ from lower-frequency sinusoids. The high-frequency energy **folds back** into the baseband $[0, f_N]$ at an apparent aliased frequency:\n\n$$f_{\\text{alias}} = \\left| f_{\\text{sig}} - k \\cdot f_s \\right|, \\quad \\text{where } k = \\text{round}\\left(\\frac{f_{\\text{sig}}}{f_s}\\right)$$\n\n### Industrial Example\nSuppose a centrifugal pump RTU (`RTU-PUMP-01`) samples an accelerometer at $f_s = 100\\text{ Hz}$ ($f_N = 50\\text{ Hz}$), while an impeller blade-pass vibration occurs at $f_{\\text{sig}} = 72\\text{ Hz}$:\n- $k = \\text{round}(72 / 100) = 1$\n- $f_{\\text{alias}} = |72 - 1 \\times 100| = 28\\text{ Hz}$\n- The SCADA FFT display falsely shows a strong 28 Hz peak, which an operator might misdiagnose as a 1680 RPM shaft unbalance rather than a 72 Hz blade-pass frequency!"
+          },
+          {
+            "chunk_id": "01_scada_plc_rtu_alarm_troubleshooting::chunk-02",
+            "source_file": "01_scada_plc_rtu_alarm_troubleshooting.md",
+            "doc_title": "SCADA, PLC, and RTU Alarm Troubleshooting SOP (ISA-18.2)",
+            "section_title": "2. Common PLC / RTU Fault Modes and Triage Steps",
+            "score": 0.7223,
+            "excerpt": "## 2. Common PLC / RTU Fault Modes and Triage Steps\n### 2.1 Watchdog Timer Fault (`ALM-PLC-WDT`)\n- **Cause**: PLC scan cycle exceeded configured watchdog limit (typically 100\u2013250 ms) due to infinite loop in ladder/ST logic, blocking I/O call, or overloaded communication task.\n- **Triage**:\n  1. Check CPU scan time histogram and peak task duration in PLC diagnostics.\n  2. Verify whether high-frequency analog acquisition is starving the main logic scan.\n  3. Inspect recent logic downloads or PID loop tuning changes.\n\n### 2.2 Analog 4\u201320 mA Loop Fault (`ALM-AI-UNDERRANGE` / `ALM-AI-OVERRANGE`)\n- **Cause**: Open wire (< 3.6 mA per NAMUR NE 43), loop power supply sag, shorted shield, or transmitter saturation (> 20.5 mA).\n- **Triage**:\n  1. Measure loop current in series with a calibrated process meter.\n  2. Verify 24 VDC loop power supply ripple (< 50 mVpp).\n  3. Confirm shield ground is terminated at ONE end only (control cabinet) to eliminate 50/60 Hz ground loops.\n\n### 2.3 Spurious Vibration or Process Frequency Alarms (`ALM-VIB-HI` / `ALM-DSP-ALIAS`)\n- **Cause**: Undersampled ADC input causing high-frequency mechanical vibration or VFD switching noise to fold back into the alarm band (aliasing).\n- **Triage**:\n  1. Pull live RTU telemetry (`get_rtu_telemetry`) to compare `sampling_rate_hz` against `dominant_signal_freq_hz`.\n  2. Run Nyquist / aliasing verification (`analyze_signal`). If `signal_freq_hz > sampling_rate_hz / 2`, the alarm frequency is an alias artifact rather than a true low-frequency fault.\n  3. Increase RTU sampling rate to at least `2.5x` the highest signal frequency of interest and verify the analog anti-aliasing low-pass filter cutoff."
+          },
+          {
+            "chunk_id": "02_nyquist_shannon_sampling_theorem::chunk-04",
+            "source_file": "02_nyquist_shannon_sampling_theorem.md",
+            "doc_title": "Nyquist-Shannon Sampling Theorem & Industrial Aliasing Prevention",
+            "section_title": "4. PLC Scan-Time Pitfall",
+            "score": 0.7131,
+            "excerpt": "## 4. PLC Scan-Time Pitfall\nReading an analog input inside a 10 ms PLC cyclic task caps the effective sampling rate at $f_s = 100\\text{ Hz}$ ($f_N = 50\\text{ Hz}$), regardless of how fast the ADC hardware converts internally. High-speed vibration and acoustic channels must use dedicated buffered DMA/high-speed counter cards or edge DSP modules."
+          },
+          {
+            "chunk_id": "05_anti_aliasing_digital_filters::chunk-01",
+            "source_file": "05_anti_aliasing_digital_filters.md",
+            "doc_title": "Anti-Aliasing Analog Front-Ends and Digital Filters in RTUs",
+            "section_title": "1. Why Digital Filters Cannot Undo Aliasing",
+            "score": 0.6636,
+            "excerpt": "## 1. Why Digital Filters Cannot Undo Aliasing\nA common engineering mistake is attempting to remove aliasing using a digital low-pass filter inside the PLC or SCADA historian *after* ADC conversion. Once a high-frequency component $f_{\\text{sig}} > f_s / 2$ has been sampled, it is mathematically indistinguishable from its baseband alias $f_{\\text{alias}}$. **Anti-aliasing filtering MUST happen in the analog domain before the ADC sampler.**"
+          }
+        ],
+        "mcp_tool_calls": [
+          {
+            "tool": "get_rtu_telemetry",
+            "arguments": {
+              "rtu_id": "RTU-PUMP-01"
+            },
+            "status": "ok"
+          },
+          {
+            "tool": "analyze_signal",
+            "arguments": {
+              "sampling_rate_hz": 100.0,
+              "signal_freq_hz": 72.0
+            },
+            "status": "ok"
+          }
+        ],
+        "telemetry": {
+          "rtu_id": "RTU-PUMP-01",
+          "site": "Windsor Water Station - Booster Bay A",
+          "asset_type": "Centrifugal Booster Pump (4-vane impeller, 1080 RPM)",
+          "protocol": "Modbus TCP (10 ms PLC cyclic scan)",
+          "status": "ALARM_ACTIVE",
+          "sampling_rate_hz": 100.0,
+          "dominant_signal_freq_hz": 72.0,
+          "signal_frequencies_hz": [
+            18.0,
+            36.0,
+            72.0
+          ],
+          "noise_floor_db": -48.5,
+          "snr_db": 24.2,
+          "sensor_readings": {
+            "vibration_rms_mm_s": 6.8,
+            "suction_pressure_kpa": 215.4,
+            "discharge_pressure_kpa": 680.1,
+            "motor_current_amps": 44.6,
+            "bearing_temp_c": 67.3
+          },
+          "active_alarms": [
+            {
+              "code": "ALM-VIB-HI",
+              "priority": "HIGH",
+              "description": "Unexpected 28 Hz baseband vibration peak detected on SCADA FFT (suspected aliasing from 72 Hz blade-pass frequency at 100 Hz sampling)."
+            },
+            {
+              "code": "ALM-DSP-ALIAS",
+              "priority": "HIGH",
+              "description": "Dominant signal frequency exceeds Nyquist limit (50.0 Hz)."
+            }
+          ],
+          "timestamp_utc": "2026-12-07T17:56:34.655547+00:00",
+          "known_asset": true
+        },
+        "dsp_analysis": {
+          "sampling_rate_hz": 100.0,
+          "signal_freq_hz": 72.0,
+          "nyquist_limit_hz": 50.0,
+          "nyquist_ratio": 1.44,
+          "oversampling_factor": 1.3889,
+          "is_aliased": true,
+          "is_at_nyquist_boundary": false,
+          "apparent_freq_hz": 28.0,
+          "recommended_min_sampling_rate_hz": 180.0,
+          "recommended_waveform_sampling_rate_hz": 720.0,
+          "recommended_anti_aliasing_cutoff_hz": 40.0,
+          "severity": "CRITICAL_ALIASING",
+          "engineering_summary": "ALIASING DETECTED: Signal frequency (72.0 Hz) exceeds the Nyquist limit (50.0 Hz for fs=100.0 Hz). The signal folds into the baseband and appears as a false 28.0 Hz peak.",
+          "recommendations": [
+            "Increase RTU sampling rate from 100.0 Hz to at least 180.0 Hz (2.5x practical anti-aliasing guard band) or 720.0 Hz for accurate time-domain transient capture.",
+            "Install or retune an analog anti-aliasing low-pass filter (e.g., 4th-order Butterworth) BEFORE the ADC with cutoff <= 40.0 Hz if fs cannot be raised.",
+            "Do not rely on post-ADC digital filtering inside the PLC; once aliased to 28.0 Hz, the artifact is mathematically inseparable."
+          ]
+        },
+        "mcp_errors": [],
+        "trace_id": "27a4838b0a2d7e13f8431f99edf3434d",
+        "latency_ms": 752.78
+      }
+    },
+    {
+      "name": "test_3_direct_dsp_aliasing_and_sensor_noise_rag",
+      "endpoint": "POST /api/v1/query",
+      "request_payload": {
+        "question": "Analyze a signal frequency of 300 Hz captured at a sampling rate of 400 Hz, and recommend statistical alarm deadbands for Gaussian sensor noise."
+      },
+      "http_status": 200,
+      "response": {
+        "answer": "## Engineering Assessment\n- **DSP Nyquist Analysis (`CRITICAL_ALIASING`)**: ALIASING DETECTED: Signal frequency (300.0 Hz) exceeds the Nyquist limit (200.0 Hz for fs=400.0 Hz). The signal folds into the baseband and appears as a false 100.0 Hz peak.\n- **Key Metrics**: Nyquist Limit = `200.0 Hz`, Aliased = `True`, Apparent Frequency = `100.0 Hz`, Recommended Min Sampling Rate = `750.0 Hz`.\n\n### Recommended Actions\n- Increase RTU sampling rate from 400.0 Hz to at least 750.0 Hz (2.5x practical anti-aliasing guard band) or 3000.0 Hz for accurate time-domain transient capture.\n- Install or retune an analog anti-aliasing low-pass filter (e.g., 4th-order Butterworth) BEFORE the ADC with cutoff <= 160.0 Hz if fs cannot be raised.\n- Do not rely on post-ADC digital filtering inside the PLC; once aliased to 100.0 Hz, the artifact is mathematically inseparable.\n\n### Referenced SCADA & DSP Documentation\n- **[04_sensor_noise_probability_statistics.md] (3. Statistical Alarm Deadbands & False-Trip Probability)**: ## 3. Statistical Alarm Deadbands & False-Trip Probability Setting a SCADA alarm threshold too close to normal operating mean causes high false-positive rates: - At $2\\sigma$ above baseline, a single-sample trigger has a ~2.28% one-sided fa...\n- **[04_sensor_noise_probability_statistics.md] (2. Signal-to-Noise Ratio (SNR))**: ## 2. Signal-to-Noise Ratio (SNR) In industrial instrumentation, SNR quantifies signal quality in decibels:  $$\\text{SNR}_{\\text{dB}} = 20 \\log_{10}\\left(\\frac{V_{\\text{signal, RMS}}}{V_{\\text{noise, RMS}}}\\right) = 10 \\log_{10}\\left(\\frac{...\n- **[02_nyquist_shannon_sampling_theorem.md] (3. Practical Engineering Guard Bands)**: ## 3. Practical Engineering Guard Bands Ideal brick-wall anti-aliasing filters do not exist in physical hardware. Because real analog low-pass filters (4th\u20138th order Butterworth or Bessel) require a finite transition band: - **Minimum Indus...",
+        "model_used": "offline-deterministic",
+        "route": [
+          "router_agent",
+          "rag_retriever_agent",
+          "mcp_tool_agent",
+          "synthesizer_agent"
+        ],
+        "citations": [
+          {
+            "chunk_id": "04_sensor_noise_probability_statistics::chunk-03",
+            "source_file": "04_sensor_noise_probability_statistics.md",
+            "doc_title": "Probability & Statistics for Industrial Sensor Noise Modeling",
+            "section_title": "3. Statistical Alarm Deadbands & False-Trip Probability",
+            "score": 0.7422,
+            "excerpt": "## 3. Statistical Alarm Deadbands & False-Trip Probability\nSetting a SCADA alarm threshold too close to normal operating mean causes high false-positive rates:\n- At $2\\sigma$ above baseline, a single-sample trigger has a ~2.28% one-sided false-alarm rate per scan! At 10 Hz polling, that triggers a nuisance alarm every ~4.4 seconds.\n- **Best Practice**: Set alarm deadbands to at least $3\\sigma$\u2013$4\\sigma$ of steady-state sensor noise AND require a persistence debounce timer (e.g., $M$-of-$N$ consecutive samples exceeding threshold)."
+          },
+          {
+            "chunk_id": "04_sensor_noise_probability_statistics::chunk-02",
+            "source_file": "04_sensor_noise_probability_statistics.md",
+            "doc_title": "Probability & Statistics for Industrial Sensor Noise Modeling",
+            "section_title": "2. Signal-to-Noise Ratio (SNR)",
+            "score": 0.7029,
+            "excerpt": "## 2. Signal-to-Noise Ratio (SNR)\nIn industrial instrumentation, SNR quantifies signal quality in decibels:\n\n$$\\text{SNR}_{\\text{dB}} = 20 \\log_{10}\\left(\\frac{V_{\\text{signal, RMS}}}{V_{\\text{noise, RMS}}}\\right) = 10 \\log_{10}\\left(\\frac{P_{\\text{signal}}}{P_{\\text{noise}}}\\right)$$\n\n- **SNR > 30 dB**: High-integrity telemetry; suitable for closed-loop PID derivative control.\n- **15 dB \u2264 SNR \u2264 30 dB**: Moderate noise; apply digital low-pass filtering or moving average before alarm evaluation.\n- **SNR < 15 dB**: Severe EMI or failing sensor; high probability of nuisance alarms (`ALM-SNR-LOW`). Inspect VFD cable routing and shield grounding."
+          },
+          {
+            "chunk_id": "02_nyquist_shannon_sampling_theorem::chunk-03",
+            "source_file": "02_nyquist_shannon_sampling_theorem.md",
+            "doc_title": "Nyquist-Shannon Sampling Theorem & Industrial Aliasing Prevention",
+            "section_title": "3. Practical Engineering Guard Bands",
+            "score": 0.6766,
+            "excerpt": "## 3. Practical Engineering Guard Bands\nIdeal brick-wall anti-aliasing filters do not exist in physical hardware. Because real analog low-pass filters (4th\u20138th order Butterworth or Bessel) require a finite transition band:\n- **Minimum Industrial Guard Band**: Set $f_s \\ge 2.5 \\times f_{\\max}$ (commonly $2.56 \\times f_{\\max}$ in vibration analyzers like ISO 10816 / ISO 20816).\n- **Anti-Aliasing Filter Cutoff**: Set analog low-pass cutoff $f_c \\approx 0.4 \\times f_s$ so attenuation reaches at least 40\u201360 dB at $f_N = 0.5 f_s$.\n- **Time-Domain Waveform Fidelity**: For accurate peak-to-peak transient capture on PLCs, sample at $f_s \\ge 10 \\times f_{\\max}$."
+          },
+          {
+            "chunk_id": "04_sensor_noise_probability_statistics::chunk-01",
+            "source_file": "04_sensor_noise_probability_statistics.md",
+            "doc_title": "Probability & Statistics for Industrial Sensor Noise Modeling",
+            "section_title": "1. Additive White Gaussian Noise (AWGN)",
+            "score": 0.658,
+            "excerpt": "## 1. Additive White Gaussian Noise (AWGN)\nThermal sensor noise, ADC quantization residuals, and cabling interference are commonly modeled as zero-mean Gaussian noise $n(t) \\sim \\mathcal{N}(0, \\sigma^2)$ added to the true process signal $x(t)$:\n\n$$y(t) = x(t) + n(t)$$\n\nFor a Gaussian noise distribution:\n- **68.27%** of readings lie within $\\pm 1\\sigma$ of the mean.\n- **95.45%** lie within $\\pm 2\\sigma$.\n- **99.73%** lie within $\\pm 3\\sigma$."
+          }
+        ],
+        "mcp_tool_calls": [
+          {
+            "tool": "analyze_signal",
+            "arguments": {
+              "sampling_rate_hz": 400.0,
+              "signal_freq_hz": 300.0
+            },
+            "status": "ok"
+          }
+        ],
+        "telemetry": null,
+        "dsp_analysis": {
+          "sampling_rate_hz": 400.0,
+          "signal_freq_hz": 300.0,
+          "nyquist_limit_hz": 200.0,
+          "nyquist_ratio": 1.5,
+          "oversampling_factor": 1.3333,
+          "is_aliased": true,
+          "is_at_nyquist_boundary": false,
+          "apparent_freq_hz": 100.0,
+          "recommended_min_sampling_rate_hz": 750.0,
+          "recommended_waveform_sampling_rate_hz": 3000.0,
+          "recommended_anti_aliasing_cutoff_hz": 160.0,
+          "severity": "CRITICAL_ALIASING",
+          "engineering_summary": "ALIASING DETECTED: Signal frequency (300.0 Hz) exceeds the Nyquist limit (200.0 Hz for fs=400.0 Hz). The signal folds into the baseband and appears as a false 100.0 Hz peak.",
+          "recommendations": [
+            "Increase RTU sampling rate from 400.0 Hz to at least 750.0 Hz (2.5x practical anti-aliasing guard band) or 3000.0 Hz for accurate time-domain transient capture.",
+            "Install or retune an analog anti-aliasing low-pass filter (e.g., 4th-order Butterworth) BEFORE the ADC with cutoff <= 160.0 Hz if fs cannot be raised.",
+            "Do not rely on post-ADC digital filtering inside the PLC; once aliased to 100.0 Hz, the artifact is mathematically inseparable."
+          ]
+        },
+        "mcp_errors": [],
+        "trace_id": "d6d2ac1f1c90d600bb96f574f1ce4b03",
+        "latency_ms": 400.76
+      }
+    }
+  ]
+}

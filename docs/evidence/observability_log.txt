@@ -1,0 +1,272 @@
+================================================================================
+GCP Cloud Logging & Distributed Trace-Correlated Latency Evidence
+Project: project-05778878-b8ca-4804-b1f | Region: us-central1
+Captured: 2026-12-07T18:01:11Z
+================================================================================
+
+=== 1. CLOUD RUN GOOGLE FRONT-END REQUEST LATENCY (BOTH SERVICES) ===
+TIMESTAMP                    SERVICE_NAME      REQUEST_METHOD  STATUS  LATENCY       REQUEST_URL
+2026-12-07T17:59:19.561542Z  scada-rag-api     POST            200     0.576911784s  https://scada-rag-api-p74yaluh2a-uc.a.run.app/api/v1/query
+2026-12-07T17:58:23.771740Z  scada-rag-api     POST            200     0.538375006s  https://scada-rag-api-p74yaluh2a-uc.a.run.app/api/v1/query
+2026-12-07T17:56:35.208196Z  scada-mcp-server  POST            200     0.004052360s  https://scada-mcp-server-p74yaluh2a-uc.a.run.app/mcp
+2026-12-07T17:56:34.902853Z  scada-rag-api     POST            200     0.417264061s  https://scada-rag-api-p74yaluh2a-uc.a.run.app/api/v1/query
+2026-12-07T17:56:34.701395Z  scada-mcp-server  POST            200     0.005307190s  https://scada-mcp-server-p74yaluh2a-uc.a.run.app/mcp
+2026-12-07T17:56:34.636894Z  scada-mcp-server  POST            200     0.005786560s  https://scada-mcp-server-p74yaluh2a-uc.a.run.app/mcp
+2026-12-07T17:56:34.039922Z  scada-rag-api     POST            200     0.762642934s  https://scada-rag-api-p74yaluh2a-uc.a.run.app/api/v1/query
+2026-12-07T17:56:33.475821Z  scada-rag-api     POST            200     0.499358718s  https://scada-rag-api-p74yaluh2a-uc.a.run.app/api/v1/query
+2026-12-07T17:56:33.333699Z  scada-mcp-server  GET             403     0s            https://scada-mcp-server-p74yaluh2a-uc.a.run.app/health
+2026-12-07T17:56:33.077400Z  scada-rag-api     GET             200     0.177591062s  https://scada-rag-api-p74yaluh2a-uc.a.run.app/health
+2026-12-07T17:55:11.444511Z  scada-mcp-server  POST            200     0.003770930s  https://scada-mcp-server-p74yaluh2a-uc.a.run.app/mcp
+2026-12-07T17:55:11.127061Z  scada-rag-api     POST            200     0.387730990s  https://scada-rag-api-p74yaluh2a-uc.a.run.app/api/v1/query
+2026-12-07T17:55:10.984933Z  scada-mcp-server  POST            200     0.004317130s  https://scada-mcp-server-p74yaluh2a-uc.a.run.app/mcp
+2026-12-07T17:55:06.768310Z  scada-mcp-server  POST            200     3.955790015s  https://scada-mcp-server-p74yaluh2a-uc.a.run.app/mcp
+2026-12-07T17:55:06.297182Z  scada-rag-api     POST            200     4.762746930s  https://scada-rag-api-p74yaluh2a-uc.a.run.app/api/v1/query
+
+=== 2. CORRELATED OPENTELEMETRY TRACE ACROSS RAG API -> PRIVATE MCP SERVER ===
+Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+[
+  {
+    "jsonPayload": {
+      "latency_ms": 754.25,
+      "method": "POST",
+      "path": "/api/v1/query",
+      "service": "scada-rag-api",
+      "status_code": 200,
+      "trace_id": "27a4838b0a2d7e13f8431f99edf3434d"
+    },
+    "resource": {
+      "labels": {
+        "service_name": "scada-rag-api"
+      }
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:56:34.798998Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 0.97,
+      "method": "POST",
+      "path": "/mcp",
+      "service": "scada-mcp-server",
+      "status_code": 200,
+      "trace_id": "27a4838b0a2d7e13f8431f99edf3434d"
+    },
+    "resource": {
+      "labels": {
+        "service_name": "scada-mcp-server"
+      }
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:56:34.708794Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 1.56,
+      "method": "POST",
+      "path": "/mcp",
+      "service": "scada-mcp-server",
+      "status_code": 200,
+      "trace_id": "27a4838b0a2d7e13f8431f99edf3434d"
+    },
+    "resource": {
+      "labels": {
+        "service_name": "scada-mcp-server"
+      }
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:56:34.654977Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+  }
+]
+
+=== 3. STRUCTURED JSON LATENCY LOGS — scada-rag-api ===
+[
+  {
+    "jsonPayload": {
+      "latency_ms": 476.27,
+      "method": "POST",
+      "path": "/api/v1/query",
+      "service": "scada-rag-api",
+      "status_code": 200,
+      "trace_id": "16250cd9f09d72e9388b51f466fa79a4"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:59:20.146518Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/16250cd9f09d72e9388b51f466fa79a4"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 456.53,
+      "method": "POST",
+      "path": "/api/v1/query",
+      "service": "scada-rag-api",
+      "status_code": 200,
+      "trace_id": "92a7a96d56f734d4a344fba025799cbf"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:58:24.321531Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/92a7a96d56f734d4a344fba025799cbf"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 410.38,
+      "method": "POST",
+      "path": "/api/v1/query",
+      "service": "scada-rag-api",
+      "status_code": 200,
+      "trace_id": "d6d2ac1f1c90d600bb96f574f1ce4b03"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:56:35.329870Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/d6d2ac1f1c90d600bb96f574f1ce4b03"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 754.25,
+      "method": "POST",
+      "path": "/api/v1/query",
+      "service": "scada-rag-api",
+      "status_code": 200,
+      "trace_id": "27a4838b0a2d7e13f8431f99edf3434d"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:56:34.798998Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 495.51,
+      "method": "POST",
+      "path": "/api/v1/query",
+      "service": "scada-rag-api",
+      "status_code": 200,
+      "trace_id": "5af609bd33cb8ed554f7ede912fcc0cb"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:56:33.976887Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/5af609bd33cb8ed554f7ede912fcc0cb"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 71.36,
+      "method": "GET",
+      "path": "/health",
+      "service": "scada-rag-api",
+      "status_code": 200,
+      "trace_id": "a5e25dae31b678a9ebe649a0975e1232"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:56:33.267649Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/a5e25dae31b678a9ebe649a0975e1232"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 384.95,
+      "method": "POST",
+      "path": "/api/v1/query",
+      "service": "scada-rag-api",
+      "status_code": 200,
+      "trace_id": "89dc96ae94169c5aa8226eb386de3c6e"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:55:11.515852Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/89dc96ae94169c5aa8226eb386de3c6e"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 4758.46,
+      "method": "POST",
+      "path": "/api/v1/query",
+      "service": "scada-rag-api",
+      "status_code": 200,
+      "trace_id": "5bcb64c63512b34329084b47d3b43738"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:55:11.063327Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/5bcb64c63512b34329084b47d3b43738"
+  }
+]
+
+=== 4. STRUCTURED JSON LATENCY LOGS — scada-mcp-server (PRIVATE IAM-PROTECTED) ===
+[
+  {
+    "jsonPayload": {
+      "latency_ms": 1.25,
+      "method": "POST",
+      "path": "/mcp",
+      "service": "scada-mcp-server",
+      "status_code": 200,
+      "trace_id": "d6d2ac1f1c90d600bb96f574f1ce4b03"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:56:35.214859Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/d6d2ac1f1c90d600bb96f574f1ce4b03"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 0.97,
+      "method": "POST",
+      "path": "/mcp",
+      "service": "scada-mcp-server",
+      "status_code": 200,
+      "trace_id": "27a4838b0a2d7e13f8431f99edf3434d"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:56:34.708794Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 1.56,
+      "method": "POST",
+      "path": "/mcp",
+      "service": "scada-mcp-server",
+      "status_code": 200,
+      "trace_id": "27a4838b0a2d7e13f8431f99edf3434d"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:56:34.654977Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 0.86,
+      "method": "POST",
+      "path": "/mcp",
+      "service": "scada-mcp-server",
+      "status_code": 200,
+      "trace_id": "89dc96ae94169c5aa8226eb386de3c6e"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:55:11.450156Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/89dc96ae94169c5aa8226eb386de3c6e"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 1.1,
+      "method": "POST",
+      "path": "/mcp",
+      "service": "scada-mcp-server",
+      "status_code": 200,
+      "trace_id": "5bcb64c63512b34329084b47d3b43738"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:55:10.991405Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/5bcb64c63512b34329084b47d3b43738"
+  },
+  {
+    "jsonPayload": {
+      "latency_ms": 4.95,
+      "method": "POST",
+      "path": "/mcp",
+      "service": "scada-mcp-server",
+      "status_code": 200,
+      "trace_id": "5bcb64c63512b34329084b47d3b43738"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T17:55:10.906800Z",
+    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/5bcb64c63512b34329084b47d3b43738"
+  }
+]

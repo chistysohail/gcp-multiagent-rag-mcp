@@ -43,7 +43,7 @@ variable "mcp_image" {
 variable "vertex_model" {
   description = "Vertex AI Gemini model name for engineering synthesis."
   type        = string
-  default     = "gemini-2.0-flash"
+  default     = "gemini-2.5-flash"
 }
 
 variable "vertex_embedding_model" {
