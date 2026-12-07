@@ -1,0 +1,6 @@
+project_id           = "project-05778878-b8ca-4804-b1f"
+region               = "us-central1"
+zone                 = "us-central1-a"
+environment          = "portfolio"
+vertex_model         = "gemini-2.0-flash"
+allow_public_rag_api = true
