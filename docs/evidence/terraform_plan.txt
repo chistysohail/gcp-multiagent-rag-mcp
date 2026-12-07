@@ -1,0 +1,659 @@
+=== terraform fmt -check -recursive ===
+FMT_EXIT=0
+
+=== terraform init ===
+Initializing the backend...
+
+Initializing provider plugins...
+- Finding hashicorp/google versions matching "~> 6.0"...
+- Finding hashicorp/random versions matching "~> 3.6"...
+- Installing hashicorp/random v3.9.1...
+- Installed hashicorp/random v3.9.1 (signed by HashiCorp)
+- Installing hashicorp/google v6.50.0...
+- Installed hashicorp/google v6.50.0 (signed by HashiCorp)
+
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+
+=== terraform validate ===
+Success! The configuration is valid.
+
+
+=== terraform plan ===
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # google_artifact_registry_repository.docker_repo will be created
+  + resource "google_artifact_registry_repository" "docker_repo" {
+      + create_time      = (known after apply)
+      + description      = "Container images for SCADA Multi-Agent RAG API and private MCP server."
+      + effective_labels = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + format           = "DOCKER"
+      + id               = (known after apply)
+      + location         = "us-central1"
+      + mode             = "STANDARD_REPOSITORY"
+      + name             = (known after apply)
+      + project          = "project-05778878-b8ca-4804-b1f"
+      + repository_id    = "scada-rag-mcp"
+      + terraform_labels = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + update_time      = (known after apply)
+
+      + cleanup_policies {
+          + action = "KEEP"
+          + id     = "keep-recent-versions"
+
+          + most_recent_versions {
+              + keep_count            = 3
+              + package_name_prefixes = []
+            }
+        }
+
+      + vulnerability_scanning_config (known after apply)
+    }
+
+  # google_cloud_run_v2_service.mcp_server will be created
+  + resource "google_cloud_run_v2_service" "mcp_server" {
+      + conditions              = (known after apply)
+      + create_time             = (known after apply)
+      + creator                 = (known after apply)
+      + delete_time             = (known after apply)
+      + deletion_protection     = false
+      + effective_annotations   = (known after apply)
+      + effective_labels        = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + etag                    = (known after apply)
+      + expire_time             = (known after apply)
+      + generation              = (known after apply)
+      + id                      = (known after apply)
+      + ingress                 = "INGRESS_TRAFFIC_ALL"
+      + last_modifier           = (known after apply)
+      + latest_created_revision = (known after apply)
+      + latest_ready_revision   = (known after apply)
+      + launch_stage            = (known after apply)
+      + location                = "us-central1"
+      + name                    = "scada-mcp-server"
+      + observed_generation     = (known after apply)
+      + project                 = "project-05778878-b8ca-4804-b1f"
+      + reconciling             = (known after apply)
+      + terminal_condition      = (known after apply)
+      + terraform_labels        = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + traffic_statuses        = (known after apply)
+      + uid                     = (known after apply)
+      + update_time             = (known after apply)
+      + uri                     = (known after apply)
+      + urls                    = (known after apply)
+
+      + template {
+          + max_instance_request_concurrency = 10
+          + service_account                  = "scada-mcp-server-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+          + timeout                          = (known after apply)
+
+          + containers {
+              + build_info = (known after apply)
+              + image      = "us-central1-docker.pkg.dev/project-05778878-b8ca-4804-b1f/scada-rag-mcp/scada-mcp-server:latest"
+
+              + env {
+                  + name  = "GCP_PROJECT_ID"
+                  + value = "project-05778878-b8ca-4804-b1f"
+                }
+              + env {
+                  + name  = "OTEL_EXPORTER_MODE"
+                  + value = "gcp"
+                }
+
+              + ports {
+                  + container_port = 8081
+                  + name           = (known after apply)
+                }
+
+              + resources {
+                  + cpu_idle = true
+                  + limits   = {
+                      + "cpu"    = "1"
+                      + "memory" = "512Mi"
+                    }
+                }
+
+              + startup_probe (known after apply)
+            }
+
+          + scaling {
+              + max_instance_count = 2
+              + min_instance_count = 0
+            }
+        }
+
+      + traffic (known after apply)
+    }
+
+  # google_cloud_run_v2_service.rag_api will be created
+  + resource "google_cloud_run_v2_service" "rag_api" {
+      + conditions              = (known after apply)
+      + create_time             = (known after apply)
+      + creator                 = (known after apply)
+      + delete_time             = (known after apply)
+      + deletion_protection     = false
+      + effective_annotations   = (known after apply)
+      + effective_labels        = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + etag                    = (known after apply)
+      + expire_time             = (known after apply)
+      + generation              = (known after apply)
+      + id                      = (known after apply)
+      + ingress                 = "INGRESS_TRAFFIC_ALL"
+      + last_modifier           = (known after apply)
+      + latest_created_revision = (known after apply)
+      + latest_ready_revision   = (known after apply)
+      + launch_stage            = (known after apply)
+      + location                = "us-central1"
+      + name                    = "scada-rag-api"
+      + observed_generation     = (known after apply)
+      + project                 = "project-05778878-b8ca-4804-b1f"
+      + reconciling             = (known after apply)
+      + terminal_condition      = (known after apply)
+      + terraform_labels        = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + traffic_statuses        = (known after apply)
+      + uid                     = (known after apply)
+      + update_time             = (known after apply)
+      + uri                     = (known after apply)
+      + urls                    = (known after apply)
+
+      + template {
+          + max_instance_request_concurrency = 10
+          + service_account                  = "scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+          + timeout                          = (known after apply)
+
+          + containers {
+              + build_info = (known after apply)
+              + image      = "us-central1-docker.pkg.dev/project-05778878-b8ca-4804-b1f/scada-rag-mcp/scada-rag-api:latest"
+
+              + env {
+                  + name  = "CLOUD_SQL_CONNECTION_NAME"
+                  + value = (known after apply)
+                }
+              + env {
+                  + name  = "DB_NAME"
+                  + value = "scada_rag"
+                }
+              + env {
+                  + name  = "DB_PASSWORD"
+                    # (1 unchanged attribute hidden)
+
+                  + value_source {
+                      + secret_key_ref {
+                          + secret  = "scada-rag-pg-password"
+                          + version = "latest"
+                        }
+                    }
+                }
+              + env {
+                  + name  = "DB_USER"
+                  + value = "scada_app"
+                }
+              + env {
+                  + name  = "GCP_PROJECT_ID"
+                  + value = "project-05778878-b8ca-4804-b1f"
+                }
+              + env {
+                  + name  = "GCP_REGION"
+                  + value = "us-central1"
+                }
+              + env {
+                  + name  = "LLM_BACKEND"
+                  + value = "vertex"
+                }
+              + env {
+                  + name  = "MCP_AUTH_MODE"
+                  + value = "oidc"
+                }
+              + env {
+                  + name  = "MCP_SERVER_URL"
+                  + value = (known after apply)
+                }
+              + env {
+                  + name  = "OTEL_EXPORTER_MODE"
+                  + value = "gcp"
+                }
+              + env {
+                  + name  = "VECTOR_STORE_BACKEND"
+                  + value = "pgvector"
+                }
+              + env {
+                  + name  = "VERTEX_EMBEDDING_MODEL"
+                  + value = "text-embedding-004"
+                }
+              + env {
+                  + name  = "VERTEX_MODEL"
+                  + value = "gemini-2.0-flash"
+                }
+
+              + ports {
+                  + container_port = 8080
+                  + name           = (known after apply)
+                }
+
+              + resources {
+                  + cpu_idle = true
+                  + limits   = {
+                      + "cpu"    = "1"
+                      + "memory" = "1Gi"
+                    }
+                }
+
+              + startup_probe (known after apply)
+
+              + volume_mounts {
+                  + mount_path = "/cloudsql"
+                  + name       = "cloudsql"
+                }
+            }
+
+          + scaling {
+              + max_instance_count = 2
+              + min_instance_count = 0
+            }
+
+          + volumes {
+              + name = "cloudsql"
+
+              + cloud_sql_instance {
+                  + instances = (known after apply)
+                }
+            }
+        }
+
+      + traffic (known after apply)
+    }
+
+  # google_cloud_run_v2_service_iam_member.rag_api_public[0] will be created
+  + resource "google_cloud_run_v2_service_iam_member" "rag_api_public" {
+      + etag     = (known after apply)
+      + id       = (known after apply)
+      + location = "us-central1"
+      + member   = "allUsers"
+      + name     = "scada-rag-api"
+      + project  = "project-05778878-b8ca-4804-b1f"
+      + role     = "roles/run.invoker"
+    }
+
+  # google_cloud_run_v2_service_iam_member.rag_invokes_mcp will be created
+  + resource "google_cloud_run_v2_service_iam_member" "rag_invokes_mcp" {
+      + etag     = (known after apply)
+      + id       = (known after apply)
+      + location = "us-central1"
+      + member   = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + name     = "scada-mcp-server"
+      + project  = "project-05778878-b8ca-4804-b1f"
+      + role     = "roles/run.invoker"
+    }
+
+  # google_project_iam_member.mcp_server_roles["roles/cloudtrace.agent"] will be created
+  + resource "google_project_iam_member" "mcp_server_roles" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:scada-mcp-server-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + project = "project-05778878-b8ca-4804-b1f"
+      + role    = "roles/cloudtrace.agent"
+    }
+
+  # google_project_iam_member.mcp_server_roles["roles/logging.logWriter"] will be created
+  + resource "google_project_iam_member" "mcp_server_roles" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:scada-mcp-server-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + project = "project-05778878-b8ca-4804-b1f"
+      + role    = "roles/logging.logWriter"
+    }
+
+  # google_project_iam_member.rag_api_roles["roles/aiplatform.user"] will be created
+  + resource "google_project_iam_member" "rag_api_roles" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + project = "project-05778878-b8ca-4804-b1f"
+      + role    = "roles/aiplatform.user"
+    }
+
+  # google_project_iam_member.rag_api_roles["roles/cloudsql.client"] will be created
+  + resource "google_project_iam_member" "rag_api_roles" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + project = "project-05778878-b8ca-4804-b1f"
+      + role    = "roles/cloudsql.client"
+    }
+
+  # google_project_iam_member.rag_api_roles["roles/cloudtrace.agent"] will be created
+  + resource "google_project_iam_member" "rag_api_roles" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + project = "project-05778878-b8ca-4804-b1f"
+      + role    = "roles/cloudtrace.agent"
+    }
+
+  # google_project_iam_member.rag_api_roles["roles/logging.logWriter"] will be created
+  + resource "google_project_iam_member" "rag_api_roles" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + project = "project-05778878-b8ca-4804-b1f"
+      + role    = "roles/logging.logWriter"
+    }
+
+  # google_project_service.enabled_apis["aiplatform.googleapis.com"] will be created
+  + resource "google_project_service" "enabled_apis" {
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-05778878-b8ca-4804-b1f"
+      + service            = "aiplatform.googleapis.com"
+    }
+
+  # google_project_service.enabled_apis["artifactregistry.googleapis.com"] will be created
+  + resource "google_project_service" "enabled_apis" {
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-05778878-b8ca-4804-b1f"
+      + service            = "artifactregistry.googleapis.com"
+    }
+
+  # google_project_service.enabled_apis["cloudtrace.googleapis.com"] will be created
+  + resource "google_project_service" "enabled_apis" {
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-05778878-b8ca-4804-b1f"
+      + service            = "cloudtrace.googleapis.com"
+    }
+
+  # google_project_service.enabled_apis["iam.googleapis.com"] will be created
+  + resource "google_project_service" "enabled_apis" {
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-05778878-b8ca-4804-b1f"
+      + service            = "iam.googleapis.com"
+    }
+
+  # google_project_service.enabled_apis["logging.googleapis.com"] will be created
+  + resource "google_project_service" "enabled_apis" {
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-05778878-b8ca-4804-b1f"
+      + service            = "logging.googleapis.com"
+    }
+
+  # google_project_service.enabled_apis["run.googleapis.com"] will be created
+  + resource "google_project_service" "enabled_apis" {
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-05778878-b8ca-4804-b1f"
+      + service            = "run.googleapis.com"
+    }
+
+  # google_project_service.enabled_apis["secretmanager.googleapis.com"] will be created
+  + resource "google_project_service" "enabled_apis" {
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-05778878-b8ca-4804-b1f"
+      + service            = "secretmanager.googleapis.com"
+    }
+
+  # google_project_service.enabled_apis["sqladmin.googleapis.com"] will be created
+  + resource "google_project_service" "enabled_apis" {
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-05778878-b8ca-4804-b1f"
+      + service            = "sqladmin.googleapis.com"
+    }
+
+  # google_secret_manager_secret.db_password will be created
+  + resource "google_secret_manager_secret" "db_password" {
+      + create_time           = (known after apply)
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "environment"                = "portfolio"
+          + "goog-terraform-provisioned" = "true"
+          + "project"                    = "gcp-multiagent-rag-mcp"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + labels                = {
+          + "environment" = "portfolio"
+          + "project"     = "gcp-multiagent-rag-mcp"
+        }
+      + name                  = (known after apply)
+      + project               = "project-05778878-b8ca-4804-b1f"
+      + secret_id             = "scada-rag-pg-password"
+      + terraform_labels      = {
+          + "environment"                = "portfolio"
+          + "goog-terraform-provisioned" = "true"
+          + "project"                    = "gcp-multiagent-rag-mcp"
+        }
+
+      + replication {
+          + auto {
+            }
+        }
+    }
+
+  # google_secret_manager_secret_iam_member.rag_api_db_secret will be created
+  + resource "google_secret_manager_secret_iam_member" "rag_api_db_secret" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + project   = "project-05778878-b8ca-4804-b1f"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "scada-rag-pg-password"
+    }
+
+  # google_secret_manager_secret_version.db_password will be created
+  + resource "google_secret_manager_secret_version" "db_password" {
+      + create_time            = (known after apply)
+      + deletion_policy        = "DELETE"
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + is_secret_data_base64  = false
+      + name                   = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # google_service_account.mcp_server will be created
+  + resource "google_service_account" "mcp_server" {
+      + account_id   = "scada-mcp-server-sa"
+      + description  = "Least-privilege service account for the private Cloud Run MCP tool server."
+      + disabled     = false
+      + display_name = "SCADA Private MCP Server Runtime SA"
+      + email        = "scada-mcp-server-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + id           = (known after apply)
+      + member       = "serviceAccount:scada-mcp-server-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + name         = (known after apply)
+      + project      = "project-05778878-b8ca-4804-b1f"
+      + unique_id    = (known after apply)
+    }
+
+  # google_service_account.rag_api will be created
+  + resource "google_service_account" "rag_api" {
+      + account_id   = "scada-rag-api-sa"
+      + description  = "Least-privilege service account for Cloud Run RAG API (Vertex AI, Cloud SQL, Trace, MCP invoker)."
+      + disabled     = false
+      + display_name = "SCADA Multi-Agent RAG API Runtime SA"
+      + email        = "scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + id           = (known after apply)
+      + member       = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + name         = (known after apply)
+      + project      = "project-05778878-b8ca-4804-b1f"
+      + unique_id    = (known after apply)
+    }
+
+  # google_sql_database.scada_rag will be created
+  + resource "google_sql_database" "scada_rag" {
+      + charset         = (known after apply)
+      + collation       = (known after apply)
+      + deletion_policy = "DELETE"
+      + id              = (known after apply)
+      + instance        = (known after apply)
+      + name            = "scada_rag"
+      + project         = "project-05778878-b8ca-4804-b1f"
+      + self_link       = (known after apply)
+    }
+
+  # google_sql_database_instance.pgvector will be created
+  + resource "google_sql_database_instance" "pgvector" {
+      + available_maintenance_versions = (known after apply)
+      + connection_name                = (known after apply)
+      + database_version               = "POSTGRES_16"
+      + deletion_protection            = false
+      + dns_name                       = (known after apply)
+      + dns_names                      = (known after apply)
+      + encryption_key_name            = (known after apply)
+      + first_ip_address               = (known after apply)
+      + id                             = (known after apply)
+      + instance_type                  = (known after apply)
+      + ip_address                     = (known after apply)
+      + maintenance_version            = (known after apply)
+      + master_instance_name           = (known after apply)
+      + name                           = (known after apply)
+      + node_count                     = (known after apply)
+      + private_ip_address             = (known after apply)
+      + project                        = "project-05778878-b8ca-4804-b1f"
+      + psc_service_attachment_link    = (known after apply)
+      + public_ip_address              = (known after apply)
+      + region                         = "us-central1"
+      + replica_names                  = (known after apply)
+      + self_link                      = (known after apply)
+      + server_ca_cert                 = (sensitive value)
+      + service_account_email_address  = (known after apply)
+
+      + replica_configuration (known after apply)
+
+      + replication_cluster (known after apply)
+
+      + settings {
+          + activation_policy           = "ALWAYS"
+          + availability_type           = "ZONAL"
+          + connector_enforcement       = (known after apply)
+          + disk_autoresize             = false
+          + disk_autoresize_limit       = 0
+          + disk_size                   = 10
+          + disk_type                   = "PD_HDD"
+          + edition                     = "ENTERPRISE"
+          + effective_availability_type = (known after apply)
+          + pricing_plan                = "PER_USE"
+          + tier                        = "db-f1-micro"
+          + user_labels                 = {
+              + "environment" = "portfolio"
+              + "project"     = "gcp-multiagent-rag-mcp"
+            }
+          + version                     = (known after apply)
+
+          + backup_configuration {
+              + enabled                        = false
+              + start_time                     = (known after apply)
+              + transaction_log_retention_days = (known after apply)
+
+              + backup_retention_settings (known after apply)
+            }
+
+          + connection_pool_config (known after apply)
+
+          + data_cache_config (known after apply)
+
+          + insights_config (known after apply)
+
+          + ip_configuration {
+              + ipv4_enabled   = true
+              + server_ca_mode = (known after apply)
+              + ssl_mode       = (known after apply)
+            }
+
+          + location_preference {
+              + zone = "us-central1-a"
+            }
+        }
+    }
+
+  # google_sql_user.scada_app will be created
+  + resource "google_sql_user" "scada_app" {
+      + host                    = (known after apply)
+      + id                      = (known after apply)
+      + instance                = (known after apply)
+      + name                    = "scada_app"
+      + password                = (sensitive value)
+      + password_wo             = (write-only attribute)
+      + project                 = "project-05778878-b8ca-4804-b1f"
+      + sql_server_user_details = (known after apply)
+    }
+
+  # random_id.sql_suffix will be created
+  + resource "random_id" "sql_suffix" {
+      + b64_std     = (known after apply)
+      + b64_url     = (known after apply)
+      + byte_length = 3
+      + dec         = (known after apply)
+      + hex         = (known after apply)
+      + id          = (known after apply)
+    }
+
+  # random_password.db_password will be created
+  + resource "random_password" "db_password" {
+      + bcrypt_hash      = (sensitive value)
+      + id               = (known after apply)
+      + length           = 24
+      + lower            = true
+      + min_lower        = 0
+      + min_numeric      = 0
+      + min_special      = 0
+      + min_upper        = 0
+      + number           = true
+      + numeric          = true
+      + override_special = "!#$%&*()-_=+[]{}<>:?"
+      + result           = (sensitive value)
+      + special          = true
+      + upper            = true
+    }
+
+Plan: 29 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + artifact_registry_repository = "us-central1-docker.pkg.dev/project-05778878-b8ca-4804-b1f/scada-rag-mcp"
+  + cloud_sql_connection_name    = (known after apply)
+  + mcp_server_service_account   = "scada-mcp-server-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+  + mcp_server_url               = (known after apply)
+  + rag_api_service_account      = "scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+  + rag_api_url                  = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

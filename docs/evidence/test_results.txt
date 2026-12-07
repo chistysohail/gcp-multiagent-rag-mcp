@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/db/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/db/projects/gcp-multiagent-rag-mcp
+configfile: pyproject.toml
+testpaths: tests
+plugins: langsmith-0.16.9, anyio-4.16.0
+collecting ... collected 24 items
+
+tests/test_mcp_tools.py::test_get_rtu_telemetry_known_pump PASSED        [  4%]
+tests/test_mcp_tools.py::test_get_rtu_telemetry_unknown_deterministic PASSED [  8%]
+tests/test_mcp_tools.py::test_get_rtu_telemetry_rejects_empty PASSED     [ 12%]
+tests/test_mcp_tools.py::test_analyze_signal_math[100.0-72.0-True-28.0-CRITICAL_ALIASING] PASSED [ 16%]
+tests/test_mcp_tools.py::test_analyze_signal_math[100.0-128.0-True-28.0-CRITICAL_ALIASING] PASSED [ 20%]
+tests/test_mcp_tools.py::test_analyze_signal_math[400.0-300.0-True-100.0-CRITICAL_ALIASING] PASSED [ 25%]
+tests/test_mcp_tools.py::test_analyze_signal_math[500.0-240.0-False-240.0-MARGINAL_GUARD_BAND] PASSED [ 29%]
+tests/test_mcp_tools.py::test_analyze_signal_math[500.0-250.0-False-250.0-MARGINAL_GUARD_BAND] PASSED [ 33%]
+tests/test_mcp_tools.py::test_analyze_signal_math[2000.0-120.0-False-120.0-NOMINAL] PASSED [ 37%]
+tests/test_mcp_tools.py::test_analyze_signal_validation PASSED           [ 41%]
+tests/test_mcp_tools.py::test_mcp_server_jsonrpc_endpoints PASSED        [ 45%]
+tests/test_multiagent_integration.py::test_health_and_docs_endpoints PASSED [ 50%]
+tests/test_multiagent_integration.py::test_rag_only_query_skips_mcp_tools PASSED [ 54%]
+tests/test_multiagent_integration.py::test_multiagent_rtu_telemetry_and_aliasing_chain PASSED [ 58%]
+tests/test_multiagent_integration.py::test_direct_dsp_query_without_rtu PASSED [ 62%]
+tests/test_multiagent_integration.py::test_mcp_client_oidc_auth_header_injection PASSED [ 66%]
+tests/test_multiagent_integration.py::test_graceful_degradation_when_mcp_unreachable PASSED [ 70%]
+tests/test_vectorstore_and_rag.py::test_load_and_chunk_markdown_docs PASSED [ 75%]
+tests/test_vectorstore_and_rag.py::test_offline_embeddings_normalized_and_deterministic PASSED [ 79%]
+tests/test_vectorstore_and_rag.py::test_in_memory_vector_store_retrieval_relevance PASSED [ 83%]
+tests/test_vectorstore_and_rag.py::test_build_database_url_modes PASSED  [ 87%]
+tests/test_vectorstore_and_rag.py::test_resolve_db_password_from_secret_manager PASSED [ 91%]
+tests/test_vectorstore_and_rag.py::test_pgvector_store_sql_contract_mocked PASSED [ 95%]
+tests/test_vectorstore_and_rag.py::test_pgvector_live_container_integration SKIPPEDctor test.) [100%]
+
+======================== 23 passed, 1 skipped in 1.34s =========================
