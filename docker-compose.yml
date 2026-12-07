@@ -1,0 +1,47 @@
+services:
+  pgvector:
+    image: pgvector/pgvector:pg16
+    container_name: scada-pgvector
+    environment:
+      POSTGRES_USER: scada_app
+      POSTGRES_PASSWORD: localdevpassword
+      POSTGRES_DB: scada_rag
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scada_app -d scada_rag"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mcp-server:
+    build:
+      context: .
+      dockerfile: mcp_server/Dockerfile
+    container_name: scada-mcp-server
+    environment:
+      PORT: "8081"
+      OTEL_EXPORTER_MODE: "console"
+    ports:
+      - "8081:8081"
+
+  rag-api:
+    build:
+      context: .
+      dockerfile: rag_api/Dockerfile
+    container_name: scada-rag-api
+    depends_on:
+      pgvector:
+        condition: service_healthy
+      mcp-server:
+        condition: service_started
+    environment:
+      PORT: "8080"
+      VECTOR_STORE_BACKEND: "pgvector"
+      DATABASE_URL: "postgresql://scada_app:localdevpassword@pgvector:5432/scada_rag"
+      MCP_SERVER_URL: "http://mcp-server:8081"
+      MCP_AUTH_MODE: "none"
+      LLM_BACKEND: "offline"
+      OTEL_EXPORTER_MODE: "console"
+    ports:
+      - "8080:8080"
