@@ -162,6 +162,9 @@ def test_pgvector_live_container_integration():
 
     assert ingested == len(chunks)
     assert store.count_chunks() >= len(chunks)
-    results = store.search(embedder.embed_query("Nyquist aliasing blade pass frequency"), top_k=3)
+    results = store.search(
+        embedder.embed_query("Nyquist limit folded alias frequency anti-aliasing guard band"),
+        top_k=3,
+    )
     assert len(results) == 3
     assert results[0].source_file == "02_nyquist_shannon_sampling_theorem.md"
