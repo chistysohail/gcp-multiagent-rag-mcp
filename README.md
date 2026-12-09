@@ -95,8 +95,8 @@ terraform plan
 # 2. Create Artifact Registry repo first, then build & push container images
 terraform apply -target=google_artifact_registry_repository.docker_repo -auto-approve
 
-gcloud builds submit --tag us-central1-docker.pkg.dev/project-05778878-b8ca-4804-b1f/scada-rag-mcp/scada-mcp-server:latest -f mcp_server/Dockerfile ..
-gcloud builds submit --tag us-central1-docker.pkg.dev/project-05778878-b8ca-4804-b1f/scada-rag-mcp/scada-rag-api:latest -f rag_api/Dockerfile ..
+gcloud builds submit --tag us-central1-docker.pkg.dev/<YOUR_GCP_PROJECT_ID>/scada-rag-mcp/scada-mcp-server:latest -f mcp_server/Dockerfile ..
+gcloud builds submit --tag us-central1-docker.pkg.dev/<YOUR_GCP_PROJECT_ID>/scada-rag-mcp/scada-rag-api:latest -f rag_api/Dockerfile ..
 
 # 3. Deploy Cloud SQL, Secret Manager, IAM, and both Cloud Run services
 terraform apply -auto-approve

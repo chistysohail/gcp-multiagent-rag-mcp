@@ -1,6 +1,6 @@
 {
   "captured_at_utc": "2026-12-07T17:56:35.384479+00:00",
-  "gcp_project_id": "project-05778878-b8ca-4804-b1f",
+  "gcp_project_id": "<YOUR_GCP_PROJECT_ID>",
   "rag_api_url": "https://scada-rag-api-p74yaluh2a-uc.a.run.app",
   "private_mcp_server_url": "https://scada-mcp-server-p74yaluh2a-uc.a.run.app",
   "health_check": {

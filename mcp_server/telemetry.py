@@ -62,7 +62,7 @@ async def structured_logging_middleware(
     response = await call_next(request)
     latency_ms = round((time.perf_counter() - start) * 1000.0, 2)
     trace_id = get_current_trace_id()
-    project_id = os.getenv("GCP_PROJECT_ID", "project-05778878-b8ca-4804-b1f")
+    project_id = os.getenv("GCP_PROJECT_ID", "<YOUR_GCP_PROJECT_ID>")
 
     log_payload = {
         "severity": "INFO" if response.status_code < 400 else "ERROR",

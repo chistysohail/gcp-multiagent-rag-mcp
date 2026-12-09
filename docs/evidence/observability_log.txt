@@ -1,6 +1,6 @@
 ================================================================================
 GCP Cloud Logging & Distributed Trace-Correlated Latency Evidence
-Project: project-05778878-b8ca-4804-b1f | Region: us-central1
+Project: <YOUR_GCP_PROJECT_ID> | Region: us-central1
 Captured: 2026-12-07T18:01:11Z
 ================================================================================
 
@@ -23,7 +23,7 @@ TIMESTAMP                    SERVICE_NAME      REQUEST_METHOD  STATUS  LATENCY  
 2026-12-07T17:55:06.297182Z  scada-rag-api     POST            200     4.762746930s  https://scada-rag-api-p74yaluh2a-uc.a.run.app/api/v1/query
 
 === 2. CORRELATED OPENTELEMETRY TRACE ACROSS RAG API -> PRIVATE MCP SERVER ===
-Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+Filter: trace="projects/<YOUR_GCP_PROJECT_ID>/traces/27a4838b0a2d7e13f8431f99edf3434d"
 [
   {
     "jsonPayload": {
@@ -41,7 +41,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:56:34.798998Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/27a4838b0a2d7e13f8431f99edf3434d"
   },
   {
     "jsonPayload": {
@@ -59,7 +59,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:56:34.708794Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/27a4838b0a2d7e13f8431f99edf3434d"
   },
   {
     "jsonPayload": {
@@ -77,7 +77,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:56:34.654977Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/27a4838b0a2d7e13f8431f99edf3434d"
   }
 ]
 
@@ -94,7 +94,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:59:20.146518Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/16250cd9f09d72e9388b51f466fa79a4"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/16250cd9f09d72e9388b51f466fa79a4"
   },
   {
     "jsonPayload": {
@@ -107,7 +107,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:58:24.321531Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/92a7a96d56f734d4a344fba025799cbf"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/92a7a96d56f734d4a344fba025799cbf"
   },
   {
     "jsonPayload": {
@@ -120,7 +120,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:56:35.329870Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/d6d2ac1f1c90d600bb96f574f1ce4b03"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/d6d2ac1f1c90d600bb96f574f1ce4b03"
   },
   {
     "jsonPayload": {
@@ -133,7 +133,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:56:34.798998Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/27a4838b0a2d7e13f8431f99edf3434d"
   },
   {
     "jsonPayload": {
@@ -146,7 +146,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:56:33.976887Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/5af609bd33cb8ed554f7ede912fcc0cb"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/5af609bd33cb8ed554f7ede912fcc0cb"
   },
   {
     "jsonPayload": {
@@ -159,7 +159,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:56:33.267649Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/a5e25dae31b678a9ebe649a0975e1232"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/a5e25dae31b678a9ebe649a0975e1232"
   },
   {
     "jsonPayload": {
@@ -172,7 +172,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:55:11.515852Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/89dc96ae94169c5aa8226eb386de3c6e"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/89dc96ae94169c5aa8226eb386de3c6e"
   },
   {
     "jsonPayload": {
@@ -185,7 +185,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:55:11.063327Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/5bcb64c63512b34329084b47d3b43738"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/5bcb64c63512b34329084b47d3b43738"
   }
 ]
 
@@ -202,7 +202,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:56:35.214859Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/d6d2ac1f1c90d600bb96f574f1ce4b03"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/d6d2ac1f1c90d600bb96f574f1ce4b03"
   },
   {
     "jsonPayload": {
@@ -215,7 +215,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:56:34.708794Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/27a4838b0a2d7e13f8431f99edf3434d"
   },
   {
     "jsonPayload": {
@@ -228,7 +228,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:56:34.654977Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8431f99edf3434d"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/27a4838b0a2d7e13f8431f99edf3434d"
   },
   {
     "jsonPayload": {
@@ -241,7 +241,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:55:11.450156Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/89dc96ae94169c5aa8226eb386de3c6e"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/89dc96ae94169c5aa8226eb386de3c6e"
   },
   {
     "jsonPayload": {
@@ -254,7 +254,7 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:55:10.991405Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/5bcb64c63512b34329084b47d3b43738"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/5bcb64c63512b34329084b47d3b43738"
   },
   {
     "jsonPayload": {
@@ -267,6 +267,6 @@ Filter: trace="projects/project-05778878-b8ca-4804-b1f/traces/27a4838b0a2d7e13f8
     },
     "severity": "INFO",
     "timestamp": "2026-12-07T17:55:10.906800Z",
-    "trace": "projects/project-05778878-b8ca-4804-b1f/traces/5bcb64c63512b34329084b47d3b43738"
+    "trace": "projects/<YOUR_GCP_PROJECT_ID>/traces/5bcb64c63512b34329084b47d3b43738"
   }
 ]

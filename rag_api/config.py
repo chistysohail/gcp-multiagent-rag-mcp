@@ -10,7 +10,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    gcp_project_id: str = "project-05778878-b8ca-4804-b1f"
+    gcp_project_id: str = "<YOUR_GCP_PROJECT_ID>"
     gcp_region: str = "us-central1"
 
     # LLM & Embedding configuration ("vertex" or "offline")

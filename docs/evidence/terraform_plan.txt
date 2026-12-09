@@ -51,7 +51,7 @@ Terraform will perform the following actions:
       + location         = "us-central1"
       + mode             = "STANDARD_REPOSITORY"
       + name             = (known after apply)
-      + project          = "project-05778878-b8ca-4804-b1f"
+      + project          = "<YOUR_GCP_PROJECT_ID>"
       + repository_id    = "scada-rag-mcp"
       + terraform_labels = {
           + "goog-terraform-provisioned" = "true"
@@ -94,7 +94,7 @@ Terraform will perform the following actions:
       + location                = "us-central1"
       + name                    = "scada-mcp-server"
       + observed_generation     = (known after apply)
-      + project                 = "project-05778878-b8ca-4804-b1f"
+      + project                 = "<YOUR_GCP_PROJECT_ID>"
       + reconciling             = (known after apply)
       + terminal_condition      = (known after apply)
       + terraform_labels        = {
@@ -108,16 +108,16 @@ Terraform will perform the following actions:
 
       + template {
           + max_instance_request_concurrency = 10
-          + service_account                  = "scada-mcp-server-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+          + service_account                  = "scada-mcp-server-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
           + timeout                          = (known after apply)
 
           + containers {
               + build_info = (known after apply)
-              + image      = "us-central1-docker.pkg.dev/project-05778878-b8ca-4804-b1f/scada-rag-mcp/scada-mcp-server:latest"
+              + image      = "us-central1-docker.pkg.dev/<YOUR_GCP_PROJECT_ID>/scada-rag-mcp/scada-mcp-server:latest"
 
               + env {
                   + name  = "GCP_PROJECT_ID"
-                  + value = "project-05778878-b8ca-4804-b1f"
+                  + value = "<YOUR_GCP_PROJECT_ID>"
                 }
               + env {
                   + name  = "OTEL_EXPORTER_MODE"
@@ -172,7 +172,7 @@ Terraform will perform the following actions:
       + location                = "us-central1"
       + name                    = "scada-rag-api"
       + observed_generation     = (known after apply)
-      + project                 = "project-05778878-b8ca-4804-b1f"
+      + project                 = "<YOUR_GCP_PROJECT_ID>"
       + reconciling             = (known after apply)
       + terminal_condition      = (known after apply)
       + terraform_labels        = {
@@ -186,12 +186,12 @@ Terraform will perform the following actions:
 
       + template {
           + max_instance_request_concurrency = 10
-          + service_account                  = "scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+          + service_account                  = "scada-rag-api-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
           + timeout                          = (known after apply)
 
           + containers {
               + build_info = (known after apply)
-              + image      = "us-central1-docker.pkg.dev/project-05778878-b8ca-4804-b1f/scada-rag-mcp/scada-rag-api:latest"
+              + image      = "us-central1-docker.pkg.dev/<YOUR_GCP_PROJECT_ID>/scada-rag-mcp/scada-rag-api:latest"
 
               + env {
                   + name  = "CLOUD_SQL_CONNECTION_NAME"
@@ -218,7 +218,7 @@ Terraform will perform the following actions:
                 }
               + env {
                   + name  = "GCP_PROJECT_ID"
-                  + value = "project-05778878-b8ca-4804-b1f"
+                  + value = "<YOUR_GCP_PROJECT_ID>"
                 }
               + env {
                   + name  = "GCP_REGION"
@@ -298,7 +298,7 @@ Terraform will perform the following actions:
       + location = "us-central1"
       + member   = "allUsers"
       + name     = "scada-rag-api"
-      + project  = "project-05778878-b8ca-4804-b1f"
+      + project  = "<YOUR_GCP_PROJECT_ID>"
       + role     = "roles/run.invoker"
     }
 
@@ -307,9 +307,9 @@ Terraform will perform the following actions:
       + etag     = (known after apply)
       + id       = (known after apply)
       + location = "us-central1"
-      + member   = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + member   = "serviceAccount:scada-rag-api-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
       + name     = "scada-mcp-server"
-      + project  = "project-05778878-b8ca-4804-b1f"
+      + project  = "<YOUR_GCP_PROJECT_ID>"
       + role     = "roles/run.invoker"
     }
 
@@ -317,8 +317,8 @@ Terraform will perform the following actions:
   + resource "google_project_iam_member" "mcp_server_roles" {
       + etag    = (known after apply)
       + id      = (known after apply)
-      + member  = "serviceAccount:scada-mcp-server-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
-      + project = "project-05778878-b8ca-4804-b1f"
+      + member  = "serviceAccount:scada-mcp-server-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + project = "<YOUR_GCP_PROJECT_ID>"
       + role    = "roles/cloudtrace.agent"
     }
 
@@ -326,8 +326,8 @@ Terraform will perform the following actions:
   + resource "google_project_iam_member" "mcp_server_roles" {
       + etag    = (known after apply)
       + id      = (known after apply)
-      + member  = "serviceAccount:scada-mcp-server-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
-      + project = "project-05778878-b8ca-4804-b1f"
+      + member  = "serviceAccount:scada-mcp-server-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + project = "<YOUR_GCP_PROJECT_ID>"
       + role    = "roles/logging.logWriter"
     }
 
@@ -335,8 +335,8 @@ Terraform will perform the following actions:
   + resource "google_project_iam_member" "rag_api_roles" {
       + etag    = (known after apply)
       + id      = (known after apply)
-      + member  = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
-      + project = "project-05778878-b8ca-4804-b1f"
+      + member  = "serviceAccount:scada-rag-api-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + project = "<YOUR_GCP_PROJECT_ID>"
       + role    = "roles/aiplatform.user"
     }
 
@@ -344,8 +344,8 @@ Terraform will perform the following actions:
   + resource "google_project_iam_member" "rag_api_roles" {
       + etag    = (known after apply)
       + id      = (known after apply)
-      + member  = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
-      + project = "project-05778878-b8ca-4804-b1f"
+      + member  = "serviceAccount:scada-rag-api-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + project = "<YOUR_GCP_PROJECT_ID>"
       + role    = "roles/cloudsql.client"
     }
 
@@ -353,8 +353,8 @@ Terraform will perform the following actions:
   + resource "google_project_iam_member" "rag_api_roles" {
       + etag    = (known after apply)
       + id      = (known after apply)
-      + member  = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
-      + project = "project-05778878-b8ca-4804-b1f"
+      + member  = "serviceAccount:scada-rag-api-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + project = "<YOUR_GCP_PROJECT_ID>"
       + role    = "roles/cloudtrace.agent"
     }
 
@@ -362,8 +362,8 @@ Terraform will perform the following actions:
   + resource "google_project_iam_member" "rag_api_roles" {
       + etag    = (known after apply)
       + id      = (known after apply)
-      + member  = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
-      + project = "project-05778878-b8ca-4804-b1f"
+      + member  = "serviceAccount:scada-rag-api-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + project = "<YOUR_GCP_PROJECT_ID>"
       + role    = "roles/logging.logWriter"
     }
 
@@ -371,7 +371,7 @@ Terraform will perform the following actions:
   + resource "google_project_service" "enabled_apis" {
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "project-05778878-b8ca-4804-b1f"
+      + project            = "<YOUR_GCP_PROJECT_ID>"
       + service            = "aiplatform.googleapis.com"
     }
 
@@ -379,7 +379,7 @@ Terraform will perform the following actions:
   + resource "google_project_service" "enabled_apis" {
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "project-05778878-b8ca-4804-b1f"
+      + project            = "<YOUR_GCP_PROJECT_ID>"
       + service            = "artifactregistry.googleapis.com"
     }
 
@@ -387,7 +387,7 @@ Terraform will perform the following actions:
   + resource "google_project_service" "enabled_apis" {
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "project-05778878-b8ca-4804-b1f"
+      + project            = "<YOUR_GCP_PROJECT_ID>"
       + service            = "cloudtrace.googleapis.com"
     }
 
@@ -395,7 +395,7 @@ Terraform will perform the following actions:
   + resource "google_project_service" "enabled_apis" {
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "project-05778878-b8ca-4804-b1f"
+      + project            = "<YOUR_GCP_PROJECT_ID>"
       + service            = "iam.googleapis.com"
     }
 
@@ -403,7 +403,7 @@ Terraform will perform the following actions:
   + resource "google_project_service" "enabled_apis" {
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "project-05778878-b8ca-4804-b1f"
+      + project            = "<YOUR_GCP_PROJECT_ID>"
       + service            = "logging.googleapis.com"
     }
 
@@ -411,7 +411,7 @@ Terraform will perform the following actions:
   + resource "google_project_service" "enabled_apis" {
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "project-05778878-b8ca-4804-b1f"
+      + project            = "<YOUR_GCP_PROJECT_ID>"
       + service            = "run.googleapis.com"
     }
 
@@ -419,7 +419,7 @@ Terraform will perform the following actions:
   + resource "google_project_service" "enabled_apis" {
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "project-05778878-b8ca-4804-b1f"
+      + project            = "<YOUR_GCP_PROJECT_ID>"
       + service            = "secretmanager.googleapis.com"
     }
 
@@ -427,7 +427,7 @@ Terraform will perform the following actions:
   + resource "google_project_service" "enabled_apis" {
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "project-05778878-b8ca-4804-b1f"
+      + project            = "<YOUR_GCP_PROJECT_ID>"
       + service            = "sqladmin.googleapis.com"
     }
 
@@ -448,7 +448,7 @@ Terraform will perform the following actions:
           + "project"     = "gcp-multiagent-rag-mcp"
         }
       + name                  = (known after apply)
-      + project               = "project-05778878-b8ca-4804-b1f"
+      + project               = "<YOUR_GCP_PROJECT_ID>"
       + secret_id             = "scada-rag-pg-password"
       + terraform_labels      = {
           + "environment"                = "portfolio"
@@ -466,8 +466,8 @@ Terraform will perform the following actions:
   + resource "google_secret_manager_secret_iam_member" "rag_api_db_secret" {
       + etag      = (known after apply)
       + id        = (known after apply)
-      + member    = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
-      + project   = "project-05778878-b8ca-4804-b1f"
+      + member    = "serviceAccount:scada-rag-api-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + project   = "<YOUR_GCP_PROJECT_ID>"
       + role      = "roles/secretmanager.secretAccessor"
       + secret_id = "scada-rag-pg-password"
     }
@@ -494,11 +494,11 @@ Terraform will perform the following actions:
       + description  = "Least-privilege service account for the private Cloud Run MCP tool server."
       + disabled     = false
       + display_name = "SCADA Private MCP Server Runtime SA"
-      + email        = "scada-mcp-server-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + email        = "scada-mcp-server-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
       + id           = (known after apply)
-      + member       = "serviceAccount:scada-mcp-server-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + member       = "serviceAccount:scada-mcp-server-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
       + name         = (known after apply)
-      + project      = "project-05778878-b8ca-4804-b1f"
+      + project      = "<YOUR_GCP_PROJECT_ID>"
       + unique_id    = (known after apply)
     }
 
@@ -508,11 +508,11 @@ Terraform will perform the following actions:
       + description  = "Least-privilege service account for Cloud Run RAG API (Vertex AI, Cloud SQL, Trace, MCP invoker)."
       + disabled     = false
       + display_name = "SCADA Multi-Agent RAG API Runtime SA"
-      + email        = "scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + email        = "scada-rag-api-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
       + id           = (known after apply)
-      + member       = "serviceAccount:scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+      + member       = "serviceAccount:scada-rag-api-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
       + name         = (known after apply)
-      + project      = "project-05778878-b8ca-4804-b1f"
+      + project      = "<YOUR_GCP_PROJECT_ID>"
       + unique_id    = (known after apply)
     }
 
@@ -524,7 +524,7 @@ Terraform will perform the following actions:
       + id              = (known after apply)
       + instance        = (known after apply)
       + name            = "scada_rag"
-      + project         = "project-05778878-b8ca-4804-b1f"
+      + project         = "<YOUR_GCP_PROJECT_ID>"
       + self_link       = (known after apply)
     }
 
@@ -546,7 +546,7 @@ Terraform will perform the following actions:
       + name                           = (known after apply)
       + node_count                     = (known after apply)
       + private_ip_address             = (known after apply)
-      + project                        = "project-05778878-b8ca-4804-b1f"
+      + project                        = "<YOUR_GCP_PROJECT_ID>"
       + psc_service_attachment_link    = (known after apply)
       + public_ip_address              = (known after apply)
       + region                         = "us-central1"
@@ -611,7 +611,7 @@ Terraform will perform the following actions:
       + name                    = "scada_app"
       + password                = (sensitive value)
       + password_wo             = (write-only attribute)
-      + project                 = "project-05778878-b8ca-4804-b1f"
+      + project                 = "<YOUR_GCP_PROJECT_ID>"
       + sql_server_user_details = (known after apply)
     }
 
@@ -646,11 +646,11 @@ Terraform will perform the following actions:
 Plan: 29 to add, 0 to change, 0 to destroy.
 
 Changes to Outputs:
-  + artifact_registry_repository = "us-central1-docker.pkg.dev/project-05778878-b8ca-4804-b1f/scada-rag-mcp"
+  + artifact_registry_repository = "us-central1-docker.pkg.dev/<YOUR_GCP_PROJECT_ID>/scada-rag-mcp"
   + cloud_sql_connection_name    = (known after apply)
-  + mcp_server_service_account   = "scada-mcp-server-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+  + mcp_server_service_account   = "scada-mcp-server-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
   + mcp_server_url               = (known after apply)
-  + rag_api_service_account      = "scada-rag-api-sa@project-05778878-b8ca-4804-b1f.iam.gserviceaccount.com"
+  + rag_api_service_account      = "scada-rag-api-sa@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
   + rag_api_url                  = (known after apply)
 
 ─────────────────────────────────────────────────────────────────────────────

@@ -88,18 +88,18 @@ def test_build_database_url_modes():
         db_user="scada_app",
         db_password="secret",
         db_name="scada_rag",
-        cloud_sql_connection_name="project-05778878-b8ca-4804-b1f:us-central1:scada-pgvector",
+        cloud_sql_connection_name="<YOUR_GCP_PROJECT_ID>:us-central1:scada-pgvector",
     )
     socket_dsn = build_database_url(socket_settings)
     assert (
         socket_dsn
-        == "postgresql://scada_app:secret@/scada_rag?host=/cloudsql/project-05778878-b8ca-4804-b1f:us-central1:scada-pgvector"
+        == "postgresql://scada_app:secret@/scada_rag?host=/cloudsql/<YOUR_GCP_PROJECT_ID>:us-central1:scada-pgvector"
     )
 
 
 def test_resolve_db_password_from_secret_manager():
     settings = Settings(
-        gcp_project_id="project-05778878-b8ca-4804-b1f",
+        gcp_project_id="<YOUR_GCP_PROJECT_ID>",
         db_password=None,
         db_password_secret_name="scada-rag-pg-password",
     )
@@ -107,7 +107,7 @@ def test_resolve_db_password_from_secret_manager():
         pwd = resolve_db_password(settings)
     assert pwd == "from-secret-mgr"
     mock_sm.assert_called_once_with(
-        "projects/project-05778878-b8ca-4804-b1f/secrets/scada-rag-pg-password/versions/latest"
+        "projects/<YOUR_GCP_PROJECT_ID>/secrets/scada-rag-pg-password/versions/latest"
     )
 
 

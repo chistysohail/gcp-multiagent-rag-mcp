@@ -1,7 +1,7 @@
 variable "project_id" {
   description = "GCP project ID for all provisioned resources."
   type        = string
-  default     = "project-05778878-b8ca-4804-b1f"
+  default     = "<YOUR_GCP_PROJECT_ID>"
 }
 
 variable "region" {
@@ -31,13 +31,13 @@ variable "artifact_repo_id" {
 variable "rag_image" {
   description = "Container image URI for the multi-agent RAG API."
   type        = string
-  default     = "us-central1-docker.pkg.dev/project-05778878-b8ca-4804-b1f/scada-rag-mcp/scada-rag-api:latest"
+  default     = "us-central1-docker.pkg.dev/<YOUR_GCP_PROJECT_ID>/scada-rag-mcp/scada-rag-api:latest"
 }
 
 variable "mcp_image" {
   description = "Container image URI for the private MCP tool server."
   type        = string
-  default     = "us-central1-docker.pkg.dev/project-05778878-b8ca-4804-b1f/scada-rag-mcp/scada-mcp-server:latest"
+  default     = "us-central1-docker.pkg.dev/<YOUR_GCP_PROJECT_ID>/scada-rag-mcp/scada-mcp-server:latest"
 }
 
 variable "vertex_model" {
